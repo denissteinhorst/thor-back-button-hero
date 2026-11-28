@@ -25,7 +25,7 @@ import org.robolectric.util.ReflectionHelpers
  * `src/test/resources/commands/actions.txt`; UPDATE_COMMAND_FIXTURES=1 re-records, only for an
  * explicitly approved command change. Polling loops repeat a command a timing-dependent number of
  * times, so consecutive identical commands are recorded once; the root helper's background launch is
- * recorded once, separately.
+ * recorded once, separately. Actions in [ORDER_FREE] are compared regardless of command order.
  */
 @RunWith(RobolectricTestRunner::class)
 class ServiceActionCommandTest {
@@ -86,10 +86,33 @@ class ServiceActionCommandTest {
             return
         }
         if (!file.exists()) fail("Command fixture $file is missing; it is frozen evidence and is never regenerated to pass.")
-        assertEquals("root commands differ from the frozen fixture", file.readText(), out.toString())
+        assertEquals("root commands differ from the frozen fixture", unordered(file.readText()), unordered(out.toString()))
+    }
+
+    /** Sorts the commands of each [ORDER_FREE] section; every other section keeps its exact order. */
+    private fun unordered(text: String): String {
+        val result = mutableListOf<String>()
+        var section = mutableListOf<String>()
+        var sorting = false
+        fun flush() = result.addAll(if (sorting) section.sorted() else section).also { section = mutableListOf() }
+        for (line in text.lines()) {
+            if (line.startsWith("## ")) {
+                flush()
+                result += line
+                sorting = line.removePrefix("## ") in ORDER_FREE
+            } else section += line
+        }
+        flush()
+        return result.joinToString("\n")
     }
 
     private companion object {
         const val HELPER_START = "padhelper_start.sh"
+
+        /**
+         * Actions whose commands come from independent worker threads, so their order depends on
+         * scheduling: Do Not Disturb's toggle runs on AynControls' worker, its pop-up check on HidePopups'.
+         */
+        val ORDER_FREE = setOf("@do_not_disturb")
     }
 }
