@@ -46,7 +46,7 @@ COMMANDS = _path("COMMANDS", os.path.join(APP, "src/test/resources/commands"))
 BUILD_FILE = _path("BUILD_FILE", os.path.join(APP, "build.gradle.kts"))
 LINT_BASELINE = _path("LINT_BASELINE", os.path.join(APP, "lint-baseline.xml"))
 SWITCHER_SERVICE = _path("SWITCHER_SERVICE", os.path.join(APP, f"src/main/java/{PKG_PATH}/SwitcherService.kt"))
-JAVA_HOME = "/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
+JAVA_HOME = os.environ.get("JAVA_HOME") or "/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
 
 # Build inputs per output. An output older than any of these files is stale.
 BUILD_INPUTS = ["app/build.gradle.kts", "build.gradle.kts", "settings.gradle.kts", "gradle.properties",

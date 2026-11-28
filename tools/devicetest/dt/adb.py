@@ -10,7 +10,7 @@ import time
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 WORK = os.path.join(REPO, "app", "build", "devicetest")
 REMOTE = "/data/local/tmp/bbh-dt"
-JAVA_HOME = "/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
+JAVA_HOME = os.environ.get("JAVA_HOME") or "/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
 
 
 class AdbError(RuntimeError):
@@ -84,7 +84,7 @@ class Adb:
             subprocess.run([f"{JAVA_HOME}/bin/javac", "--release", "8", "-nowarn", "-cp", android_jar, "-d", classes, *sources],
                            check=True, env=env, capture_output=True)
             class_files = [os.path.join(classes, n) for n in os.listdir(classes) if n.endswith(".class")]
-            with tempfile.TemporaryDirectory() as out:
+            with tempfile.TemporaryDirectory(dir=WORK) as out:
                 subprocess.run([d8, "--min-api", "30", "--lib", android_jar, "--output", out, *class_files],
                                check=True, env=env, capture_output=True)
                 os.replace(os.path.join(out, "classes.dex"), dex)
