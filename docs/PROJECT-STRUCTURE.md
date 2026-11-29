@@ -266,7 +266,7 @@ Both require an attached device and are **not** part of the gate.
 
 | Path | Purpose |
 |---|---|
-| `workflows/ci.yml` | Runs the same `verify` gate as locally on every push and pull request to `main`, with Gradle caching, and uploads lint, test and coverage reports as artifacts. |
+| `workflows/ci.yml` | Runs the same `verify` gate as locally on every push and pull request to `main`, with Gradle and Robolectric jar caching, and uploads lint, test and coverage reports as artifacts. |
 | `workflows/pages.yml` | Publishes `site/` (and the explainer it links to) to GitHub Pages on pushes to `main` that touch them. |
 | `workflows/release.yml` | Fires on `v*` tags: verifies the tag matches `versionName`, decodes the keystore from secrets, builds and signs the release APK, publishes it as `thor-back-button-hero-v<versionName>.apk`, and deletes the keystore afterwards. |
 | `dependabot.yml` | Weekly update checks for Gradle dependencies and GitHub Actions. |

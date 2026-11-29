@@ -30,6 +30,17 @@ jobs:
           restore-keys: |
             gradle-${{ runner.os }}-
 
+      # Robolectric fetches its android-all jar from Maven Central at test time, outside Gradle,
+      # into ~/.m2. Without this cache every run re-downloads it and a Maven Central hiccup fails
+      # every Robolectric class at once.
+      - name: Cache Robolectric Android jars
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ runner.os }}-${{ hashFiles('app/build.gradle.kts', 'app/src/test/resources/robolectric.properties') }}
+          restore-keys: |
+            robolectric-${{ runner.os }}-
+
       - name: Run full gate (lint, tests, coverage, build)
         run: ./gradlew verify --console=plain
 
