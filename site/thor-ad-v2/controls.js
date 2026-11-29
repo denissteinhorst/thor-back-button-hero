@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: 0BSD
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Every assignable input has its own annotation. Offsets are in model space;
 // spreading a label never changes the physical point its leader starts from.
 export const CONTROLS=[

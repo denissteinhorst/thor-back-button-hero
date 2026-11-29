@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """The owner's settings are restored verifiably, or the run fails and keeps every saved copy."""
 
 import hashlib

@@ -174,5 +174,6 @@ clickable=LinearLayout minHeightDp=72 focusable=true contentDescription=(none)
 clickable=LinearLayout minHeightDp=72 focusable=true contentDescription=(none)
 clickable=LinearLayout minHeightDp=56 focusable=true contentDescription=(none)
 clickable=LinearLayout minHeightDp=48 focusable=true contentDescription=Open GitHub repository
+clickable=LinearLayout minHeightDp=48 focusable=true contentDescription=Open the license
 clickable=FrameLayout minHeightDp=0 focusable=true contentDescription=(none)
 clickable=Button minHeightDp=48 focusable=true contentDescription=(none)

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: 0BSD
+// SPDX-License-Identifier: GPL-3.0-or-later
 import {createStudio} from './studio.js?v=hierarchy-17';
 import {draw} from './graphics.js?v=hierarchy-17';
 import {sample,CHAPTERS,DURATION} from './timeline.js?v=hierarchy-17';

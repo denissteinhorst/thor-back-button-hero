@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """In-place update on the attached Thor, inside the recovery transaction (S7, oracle F5).
 
   python3 tools/devicetest/upgrade.py [--serial SERIAL] [--apk CANDIDATE.apk]

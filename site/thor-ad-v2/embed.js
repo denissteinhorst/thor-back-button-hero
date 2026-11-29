@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: 0BSD
+// SPDX-License-Identifier: GPL-3.0-or-later
 // The public player shares the film renderer, with playback controls only.
 const canvas = document.getElementById('film');
 const context = canvas.getContext('2d');

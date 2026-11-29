@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Every relative link and #anchor in docs/, README.md, AGENTS.md and CLAUDE.md resolves.
 
   python3 tools/docs/check-links.py        exit 1 and one line per broken link

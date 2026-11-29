@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """The press suite judges a timed clone capture correctly, and its sources select its area."""
 
 import unittest

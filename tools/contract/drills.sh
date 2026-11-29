@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 # S8 sensitivity drills for the R1 move-only protection. Each drill applies one compiling source
 # mutant to a disposable worktree of HEAD (never this checkout), rebuilds only what its check
 # reads, and must be KILLED by the named check. A mutant that does not build is INVALID, never

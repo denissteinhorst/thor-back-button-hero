@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """The focused-screen tests read Android's input display exactly as the app does."""
 
 import unittest

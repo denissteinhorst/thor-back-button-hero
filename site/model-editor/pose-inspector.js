@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: 0BSD
+// SPDX-License-Identifier: GPL-3.0-or-later
 export function mountPoseInspector(readPose) {
   const data=document.getElementById('pose-data'),copy=document.getElementById('pose-copy');
   const status=document.getElementById('pose-copy-status');

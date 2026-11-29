@@ -295,6 +295,9 @@
     <string name="version_label">Version %1$s</string>
     <string name="github_repository">GitHub repository</string>
     <string name="open_github_repository">Open GitHub repository</string>
+    <string name="license_notice">© 2026 Denis Steinhorst. Thor Back Button Hero is free software under the GNU GPL, version 3 or later, and comes without any warranty. Modified versions must credit the original and use their own name.</string>
+    <string name="license_link">License (GPL-3.0-or-later)</string>
+    <string name="open_license">Open the license</string>
     <string name="update_available_title">%1$s update available</string>
     <string name="update_available_text">Version %1$s is ready. Tap to open the release.</string>
     <string name="service_toggle_title">Activate / deactivate</string>

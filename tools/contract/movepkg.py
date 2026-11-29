@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Mechanical package move (refactoring R1). Moves Kotlin files into a subpackage of the app package,
 rewrites only their `package` line, then adds the imports every source file now needs. Nothing below
 a file's import header is touched; tools/contract/move-only.sh proves that afterwards.

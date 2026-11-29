@@ -160,8 +160,8 @@ now). When a newer Robolectric appears, try it with `sdk=34` and drop that basel
 with the version bump; never answer it by re-recording goldens.
 
 Keep test and debug tooling in `testImplementation`/`androidTestImplementation`/
-`debugImplementation` only. The 0BSD licence rests on the release classpath containing
-nothing but the Kotlin stdlib. Verify any time:
+`debugImplementation` only. The release APK is conveyed under GPL-3.0-or-later; keeping the release classpath at
+nothing but the Kotlin stdlib (Apache-2.0, GPL-3 compatible) keeps that simple. Verify any time:
 
 ```sh
 ./gradlew :app:dependencies --configuration releaseRuntimeClasspath | \

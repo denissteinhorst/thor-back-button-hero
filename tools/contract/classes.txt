@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Frozen class names (refactoring plan 02 §3). Kinds: component = manifest component in the release
 # APK; root = started by name through app_process and must keep public static main(String[]);
 # debug = debug-only component. Renaming any of these breaks installed users or the root helpers.

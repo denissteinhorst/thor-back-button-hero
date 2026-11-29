@@ -82,6 +82,7 @@ record stays, marked superseded, with a link to its successor.
 | [0004](decisions/0004-keep-threading-model.md) | Keep handlers and threads as they are; no coroutines or executor consolidation. |
 | [0005](decisions/0005-reuse-the-binder-seam-over-new-ports.md) | Reuse the binder seam instead of new platform ports. |
 | [0006](decisions/0006-overlay-design-values-stay-local.md) | Overlay design values stay with their overlay; only real sharing moves to `overlay/TopOverlayWindow`. |
+| [0007](decisions/0007-gpl-3-or-later-with-section-7-terms.md) | The project moves from 0BSD to GPL-3.0-or-later with section 7 terms for attribution and the name. |
 
 ## KDoc and comment conventions
 

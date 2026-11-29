@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Resource readings group what varies by accident (thread numbers, pool sizes) and keep what matters;
 a missing reading, an unfinished leak analysis or a skipped workload cycle never passes."""
 

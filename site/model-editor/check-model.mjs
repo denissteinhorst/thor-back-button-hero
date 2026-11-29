@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: 0BSD
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Structural checks: no WebGL, canvas, test dependency, or change to the Android suite.
 import { registerHooks } from 'node:module';
 import assert from 'node:assert/strict';

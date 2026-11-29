@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """The trace normalizer hides only what varies between runs: a wrong display, a missing, duplicate or
 reordered effect, or two ids collapsed into one still differ."""
 

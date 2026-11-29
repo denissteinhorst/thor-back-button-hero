@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Frozen wire and storage identifiers (refactoring plan 02 §3), one per line: <release|debug><TAB><string>.
 # Presence in the DEX is supporting evidence only; encode/read behavior is tested separately.
 # Manifest-only identifiers (the debug DEVICE_TEST action, permissions) are frozen by A1 instead.

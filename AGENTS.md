@@ -212,17 +212,27 @@ and explicitly agreed. Keep effects on other apps and existing workflows in view
 Implement our own solutions. Other open-source projects may inform investigation and
 design, but never copy their implementation verbatim or transplant it into this app.
 
-### 0BSD licensing and independent implementation
+### GPL-3.0-or-later licensing and independent implementation
+
+The project is licensed under the GNU General Public License, version 3 or (at your option)
+any later version, with the additional terms under section 7 recorded in [`NOTICE`](NOTICE)
+(author attribution, modified versions marked as different, no rights to the project's name
+and icon). [`LICENSE`](LICENSE) holds the unmodified GPL text; never edit it, and never weaken,
+drop or reword the additional terms without the owner's decision. New project-owned files that
+carry a header use `SPDX-License-Identifier: GPL-3.0-or-later`.
 
 The project owner's standing requirement is that project-owned work can be distributed
-under 0BSD and that nothing is shipped unless its provenance, license, and distribution
-obligations are compatible with that requirement. Never assume third-party material can
-be relicensed as 0BSD merely because it is public, open source, AI-generated, or found in
-a paper. This applies to code, assets, documentation, generated output, bundled libraries,
-and transitive dependencies. Check the actual license and notices before incorporating or
+under GPL-3.0-or-later with those terms and that nothing is shipped unless its provenance,
+license, and distribution obligations are compatible with that requirement. Compatible means
+the material may be combined with and conveyed under GPL-3.0-or-later (for example Apache-2.0,
+MIT, BSD, ISC, zlib, LGPL, MPL-2.0); GPL-2.0-only, non-commercial, "no derivatives",
+proprietary and unlicensed material is not. Never assume third-party material can be
+relicensed as GPL merely because it is public, open source, AI-generated, or found in a paper.
+This applies to code, assets, documentation, generated output, bundled libraries, and
+transitive dependencies. Check the actual license and notices before incorporating or
 shipping third-party material; preserve applicable notices and do not represent separately
-licensed components as 0BSD. If compatibility, provenance, attribution, patent terms, or
-other obligations are unclear, do not incorporate or ship the material; surface the
+licensed components as project-owned. If compatibility, provenance, attribution, patent
+terms, or other obligations are unclear, do not incorporate or ship the material; surface the
 specific uncertainty to the project owner for a decision.
 
 Papers, specifications, and general ideas may inform an independently written solution.
@@ -231,7 +241,7 @@ closely translate a paper's or another project's protected text, code, pseudocod
 or distinctive implementation. AI output is subject to the same provenance and license
 checks. Existing third-party components retain their own licenses: the release currently
 includes the Apache-2.0 Kotlin standard library. Do not infer from its existing inclusion
-that it or any new dependency is relicensed as 0BSD, or that an unresolved compatibility
+that it or any new dependency is project-owned, or that an unresolved compatibility
 question has been approved; flag any issue to the owner. Test-only and debug-only tools
 must likewise be checked according to what is actually distributed in each artifact.
 

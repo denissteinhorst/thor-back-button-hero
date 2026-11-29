@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: 0BSD
+// SPDX-License-Identifier: GPL-3.0-or-later
 import {MODES} from './hotkey-layer-state.js';
 const playground=document.querySelector('.playground');
 const layerComponent=playground.querySelector('thor-hotkey-layers');
@@ -167,7 +167,7 @@ function renderScreenshots(source){
 function renderAbout(source){
   const fragment=document.createDocumentFragment();
   fragment.append(element('h3','about-heading','Your setup stays on your Thor.'),paragraph('No ads, account or tracking. Your settings, app list, screenshots, macros and recordings stay on your device. GitHub is used for update checks and update downloads.','about-copy'));
-  fragment.append(element('h3','about-heading','Independent and open source.'),paragraph('Back Button Hero is an independent project, not affiliated with AYN. Project-owned work is distributed under 0BSD. Existing third-party components keep their own licenses.','about-copy'));
+  fragment.append(element('h3','about-heading','Independent and open source.'),paragraph('Back Button Hero is an independent project, not affiliated with AYN. Project-owned work is distributed under GPL-3.0-or-later. Existing third-party components keep their own licenses.','about-copy'));
   const github=element('a','text-link','Read the source on GitHub');github.href='https://github.com/denissteinhorst/thor-back-button-hero';fragment.append(github);
   fragment.append(element('h3','about-heading','AI assistance disclosure'));
   for(const p of source.querySelectorAll('#ai p')){const clone=copyContent(p);clone.className='about-copy';fragment.append(clone);}

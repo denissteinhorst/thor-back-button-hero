@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Reviewed bytecode differences a package move may cause, one class per line with its reason.
 # Only the named kind is masked for the named class; everything else must still match.
 #   <binary class name> <kind> <reason>

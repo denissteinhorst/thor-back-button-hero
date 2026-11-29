@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """The MP4 track reader finds handler, codec, duration and the audio format, and rejects broken boxes."""
 
 import struct

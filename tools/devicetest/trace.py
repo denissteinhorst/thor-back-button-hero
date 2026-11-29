@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Gesture trace builds: a debug APK of a pinned revision with DEBUG_GESTURES switched on, so the
 service logs every Back decision. Built in a temporary worktree, never in this checkout, and cached
 by source tree, trace patch and JDK, not by commit alone; the applied diff and the APK hash are kept

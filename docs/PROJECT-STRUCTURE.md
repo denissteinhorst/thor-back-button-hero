@@ -13,7 +13,8 @@ gitignored and therefore absent here.
 | `CLAUDE.md` | Claude-specific additions: talking to the owner, the owner's machine, the device workflow and handoff format, commit rules. Technical detail lives in `docs/`. |
 | `art/settings-icons/` | SVG sources of the settings navigation icons that became the `ic_settings_*` vector drawables. |
 | `site/` | The landing page (`index.html`, `style.css`, `script.js`, `assets/`), published through GitHub Pages. `guide.html` is the shared content source and script-free fallback; `hotkey-layers.js` renders the homepage’s Back/Home layers. See [`WEBSITE.md`](WEBSITE.md). `site/app-simulation.html` is a symlink to the docs copy. `site/gesture-explainer.html` redirects the former name there. `site/thor-ad-v2/` contains the final 2.0 clip; `site/model-editor/` contains the standalone 3D editor and shared model/renderer. |
-| `LICENSE` | 0BSD. Chosen deliberately: the release APK ships no third-party code beyond the Kotlin stdlib (see [`BUILD-AND-RELEASE.md`](BUILD-AND-RELEASE.md)). |
+| `LICENSE` | The unmodified text of the GNU GPL v3. The project is GPL-3.0-or-later ([decision 0007](decisions/0007-gpl-3-or-later-with-section-7-terms.md)); never edit this file. |
+| `NOTICE` | Copyright, the GPL-3.0-or-later statement and the additional terms under GPL section 7 (attribution, marked forks, no name rights); also records that releases up to 2.1.1 stay 0BSD. |
 | `.gitignore` | Excludes build output, IDE files, `local.properties`, and — importantly — `*.keystore`/`*.jks` so a signing key can never be committed. |
 | `settings.gradle.kts` | Gradle settings: declares the single `:app` module and the plugin/dependency repositories. |
 | `build.gradle.kts` | Root build file. Declares the AGP/Kotlin plugin versions, the **`verify`** aggregate task (the one quality gate), and the `installGitHooks` task. |
@@ -313,7 +314,7 @@ All documentation lives here; [`README.md`](README.md) is the index and reading 
 | `FAQ.md` | Reader-facing answers: device compatibility beyond the tested Thor, how the update check behaves, and the privacy and trust questions an accessibility service invites. Linked from the README's Compatibility section. |
 | `REFACTORING-VERIFICATION.md` | The final verification of the 2026-11 structural refactoring against the pre-refactoring baseline. Historical record. |
 | `decisions/` | Architecture decision records (`0000-template.md` plus numbered records). |
-| `release-notes/` | The release text per version (`v2.0.0.md`); the release workflow uses it as the release body and the landing page renders its headings, bullets and bold text. |
+| `release-notes/` | The release text per version (`v2.0.0.md`); the release workflow uses it as the release body and the landing page renders its headings, bullets and bold text. `UNRELEASED.md` collects unapproved notes for the next version until it is renamed at release preparation. |
 | `app-simulation.html` | The App-Simulation: a self-contained device diagram for trying every function, also shipped with each release. See [`WEBSITE.md`](WEBSITE.md#the-app-simulation). |
 | `check-simulation.mjs` | Node check of the App-Simulation's contract. |
 

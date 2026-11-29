@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """The tracks of an MP4 file, read from its boxes: handler, codec, duration and, for audio, sample
 rate and channel count. Only what the recording checks need; anything malformed raises Mp4Error."""
 

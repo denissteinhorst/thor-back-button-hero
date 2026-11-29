@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: 0BSD
+// SPDX-License-Identifier: GPL-3.0-or-later
 export const HINGE_DETENTS=Object.freeze([120,150,180]);
 
 // A small capture zone gives each mechanical stop a crisp arrival while keeping

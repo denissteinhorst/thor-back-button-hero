@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Raw frames are validated strictly and every unmasked pixel change is detected."""
 
 import struct

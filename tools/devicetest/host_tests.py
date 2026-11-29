@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Runs the device harness's host tests (synthetic state, no adb) for the quality gate.
 
 Fails on any failure and on an empty discovery, so a broken import path cannot pass silently.

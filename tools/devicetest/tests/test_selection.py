@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Area selection must fail closed, and a run is only green when every expected test passed."""
 
 import unittest

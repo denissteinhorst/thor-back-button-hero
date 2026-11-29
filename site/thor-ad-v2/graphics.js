@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: 0BSD
+// SPDX-License-Identifier: GPL-3.0-or-later
 import {ease,clamp} from './timeline.js';
 import {smooth} from './motion.js';
 let INK='#22272e';

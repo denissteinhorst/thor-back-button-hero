@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Closing must end the original process and task, even if Android preloads a replacement."""
 
 import unittest

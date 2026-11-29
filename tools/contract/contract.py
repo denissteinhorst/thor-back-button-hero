@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Static contract checks for the behavior-preserving refactoring (refactoring plan, oracle catalog A).
 
   contract.py check [--phase S|R] [--only A1,A3]   compare fresh build outputs with the frozen fixtures

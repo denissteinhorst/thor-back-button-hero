@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Move-only proof for package moves (refactoring R1).
 
 Compares a base revision with the working tree:

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: 0BSD
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Check junctions between parts: closed individual meshes alone do not prove
 // that an assembled case is opaque, especially along grazing viewing angles.
 import {registerHooks} from 'node:module';

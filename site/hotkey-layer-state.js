@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: 0BSD
+// SPDX-License-Identifier: GPL-3.0-or-later
 import {sample} from './thor-ad-v2/timeline.js';
 
 // Stable equivalents of the film's Back, shared-Home and Dual-mode shots.

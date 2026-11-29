@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: 0BSD
+// SPDX-License-Identifier: GPL-3.0-or-later
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 

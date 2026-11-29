@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Origin of the contract fixtures in this directory. Refresh only as a reviewed act
 # (python3 tools/contract/contract.py snapshot --out tools/contract/baseline [--only NAME]),
 # never to turn a failing check green.

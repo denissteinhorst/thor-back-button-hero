@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Resources, lifecycle and leaks on the attached Thor, inside the recovery transaction (S7, F1/F3/F4).
 
   python3 tools/devicetest/resources.py [--serial SERIAL] [--apk APK] [--runs N] [--only measure|latency|lifecycle]

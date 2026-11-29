@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """The instrumented tests (app/src/androidTest) on the attached Thor, inside the recovery transaction.
 
   python3 tools/devicetest/instrument.py [--serial SERIAL]

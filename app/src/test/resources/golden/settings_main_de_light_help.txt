@@ -45,6 +45,12 @@ FrameLayout visibility=VISIBLE minHeight=0 padding=[0,0,0,0] clickable=false foc
                     View visibility=VISIBLE minHeight=0 padding=[0,0,0,0] clickable=false focusable=false margin=[48,0,48,0]
                     LinearLayout visibility=VISIBLE minHeight=144 padding=[48,30,48,30] clickable=true focusable=true margin=[0,0,0,0] contentDescription="GitHub-Repository öffnen"
                       TextView visibility=VISIBLE minHeight=0 padding=[0,0,0,0] clickable=false focusable=false margin=[0,0,0,0] text="GitHub-Repository" textSizePx=45.0 textColor=#FF00668B maxLines=2147483647 bold=false
+                    View visibility=VISIBLE minHeight=0 padding=[0,0,0,0] clickable=false focusable=false margin=[48,0,48,0]
+                    LinearLayout visibility=VISIBLE minHeight=144 padding=[48,30,48,30] clickable=false focusable=false margin=[0,0,0,0]
+                      TextView visibility=VISIBLE minHeight=0 padding=[0,0,0,0] clickable=false focusable=false margin=[0,0,0,0] text="© 2026 Denis Steinhorst. Thor Back Button Hero ist freie Software unter der GNU GPL, Version 3 oder später, und wird ohne jede Gewährleistung bereitgestellt. Veränderte Versionen müssen das Original nennen und einen eigenen Namen tragen." textSizePx=45.0 textColor=#FF70777C maxLines=2147483647 bold=false
+                    View visibility=VISIBLE minHeight=0 padding=[0,0,0,0] clickable=false focusable=false margin=[48,0,48,0]
+                    LinearLayout visibility=VISIBLE minHeight=144 padding=[48,30,48,30] clickable=true focusable=true margin=[0,0,0,0] contentDescription="Lizenz öffnen"
+                      TextView visibility=VISIBLE minHeight=0 padding=[0,0,0,0] clickable=false focusable=false margin=[0,0,0,0] text="Lizenz (GPL-3.0-or-later)" textSizePx=45.0 textColor=#FF00668B maxLines=2147483647 bold=false
         FrameLayout visibility=VISIBLE minHeight=0 padding=[0,0,0,0] clickable=true focusable=true margin=[0,0,0,0]
           LinearLayout visibility=VISIBLE minHeight=0 padding=[72,72,72,72] clickable=false focusable=false margin=[0,0,0,0]
             TextView visibility=VISIBLE minHeight=0 padding=[0,0,0,0] clickable=false focusable=false margin=[0,0,0,0] text="Back Button Hero benötigt die Berechtigung „Bedienungshilfen“, um arbeiten zu können." textSizePx=54.0 textColor=#FF191C1E maxLines=2147483647 bold=false

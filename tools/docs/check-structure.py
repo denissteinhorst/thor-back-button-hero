@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """docs/PROJECT-STRUCTURE.md names every tracked source file, and names no file that is gone.
 
   python3 tools/docs/check-structure.py    exit 1 with the missing and the stale names

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Instrumented results count only what actually ran: a failure, a crash and a test that never
 started are all told apart from a pass."""
 

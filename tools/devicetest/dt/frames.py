@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Raw screen frames: binary-safe capture, strict header validation and masked exact comparison.
 
 `screencap` without `-p` writes a little-endian header of four uint32 fields (width, height, pixel

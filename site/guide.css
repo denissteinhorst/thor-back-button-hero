@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: 0BSD */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
 :root { color-scheme:light dark; font:100%/1.6 system-ui,sans-serif; }
 body { max-width:64rem; margin:auto; padding:1.5rem; }
 a { color:LinkText; overflow-wrap:anywhere; }

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: 0BSD
+// SPDX-License-Identifier: GPL-3.0-or-later
 import * as THREE from 'three';
 
 // Planar corner radius and edge fillet must remain independent on thin glass/lids.

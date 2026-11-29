@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Visual baseline of the settings screen on the top display, as raw frames.
 
   python3 tools/devicetest/visual.py capture --run NAME     capture every state into the private store

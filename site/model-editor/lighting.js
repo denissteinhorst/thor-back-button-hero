@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: 0BSD
+// SPDX-License-Identifier: GPL-3.0-or-later
 import * as THREE from 'three';
 
 const keyOffset=new THREE.Vector3(-95,150,155);

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: 0BSD
+// SPDX-License-Identifier: GPL-3.0-or-later
 export const DURATION=30;
 export const CHAPTERS=[[0,'Version 2.0'],[4.4,'Hold Back'],[8,'Back-Button Mode'],[13,'Dual-Mode'],[19,'Top features'],[26,'Transition'],[28,'Endcard']];
 export const CODE=['↑','↑','↓','↓','←','→','←','→','B','A'];

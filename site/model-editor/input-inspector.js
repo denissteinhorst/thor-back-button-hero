@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: 0BSD
+// SPDX-License-Identifier: GPL-3.0-or-later
 const labels={A:'A',B:'B',X:'X',Y:'Y',select:'Select',start:'Start',home:'Home',back:'Back',AYN:'AYN',power:'Power',
   volumeDown:'Lautstärke −',volumeUp:'Lautstärke +',L1:'L1',R1:'R1',L2:'L2',R2:'R2',L3:'L3',R3:'R3',
   dpadUp:'D-Pad ↑',dpadDown:'D-Pad ↓',dpadLeft:'D-Pad ←',dpadRight:'D-Pad →'};

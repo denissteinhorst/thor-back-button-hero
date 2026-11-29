@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: 0BSD
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Move-only proof (R1): compiles the base revision in a disposable worktree (cached per commit under
 # app/build/move-only/), compiles this tree, and runs moveonly.py on main and unit-test classes.
 # Usage: tools/contract/move-only.sh [base-rev]   (default: the R1 base recorded below)

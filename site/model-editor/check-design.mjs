@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: 0BSD
+// SPDX-License-Identifier: GPL-3.0-or-later
 import {registerHooks} from 'node:module';
 import assert from 'node:assert/strict';
 registerHooks({resolve(s,c,next){return next(s==='three'?new URL('./vendor/three.module.js',import.meta.url).href:s,c);}});

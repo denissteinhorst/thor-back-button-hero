@@ -560,6 +560,8 @@ open class SettingsActivity : Activity() {
             updateHandle = actionRow(R.string.check_for_updates) { checkForUpdates() }
             textRow(getString(R.string.version_label, appVersionName()))
             linkRow(getString(R.string.github_repository), R.string.open_github_repository) { openUrl(UpdateChecker.REPOSITORY_URL) }
+            textRow(getString(R.string.license_notice))
+            linkRow(getString(R.string.license_link), R.string.open_license) { openUrl(UpdateChecker.REPOSITORY_URL + "/blob/main/LICENSE") }
         }
     }
 
