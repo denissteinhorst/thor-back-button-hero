@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """Confirm and cancel in both controller styles. Android's convention decides: the button reporting
 BUTTON_A confirms and BUTTON_B cancels, in the app's prompts, the bottom switcher and top Recents alike.
 Each test runs in Standard and in Xbox Style. A style switch recreates the pad under every app, so this

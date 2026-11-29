@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """A third-party frontend's full-screen bottom panel: NeoStation draws a Presentation there. It is
 an owner-installed app; these checks start it and stop it again, and bring the launchers back to
 the front. Cocoon has a swap of its own on X: its check proves that Hold presses it and leaves Cocoon's

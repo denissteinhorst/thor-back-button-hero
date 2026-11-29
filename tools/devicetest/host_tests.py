@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """Runs the device harness's host tests (synthetic state, no adb) for the quality gate.
 
 Fails on any failure and on an empty discovery, so a broken import path cannot pass silently.

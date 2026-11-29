@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """Gesture traces from a DEBUG_GESTURES build: the service's own decision log, normalized so two runs
 compare exactly. Only identified volatile fields are replaced, and each by a symbol bound one-to-one,
 so reuse and distinctness survive: pid/time, measured durations, input device ids, task ids and the

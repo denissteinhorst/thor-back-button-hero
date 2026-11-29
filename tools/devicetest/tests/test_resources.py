@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """Resource readings group what varies by accident (thread numbers, pool sizes) and keep what matters;
 a missing reading, an unfinished leak analysis or a skipped workload cycle never passes."""
 

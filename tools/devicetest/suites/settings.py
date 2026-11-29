@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """The settings screen on the top display, driven through its own views: a binding card opens the
 chooser of its own binding, and the manual update check returns the row to idle with an answer.
 

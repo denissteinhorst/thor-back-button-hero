@@ -1,4 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors */
+/* Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details. */
 :root { color-scheme: light; font: 16px/1.4 system-ui, sans-serif; }
 * { box-sizing: border-box; }
 html, body { width: 100%; height: 100%; margin: 0; background: #f8f9fb; color: #22272e; }

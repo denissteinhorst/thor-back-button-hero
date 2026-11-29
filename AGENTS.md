@@ -215,11 +215,21 @@ design, but never copy their implementation verbatim or transplant it into this 
 ### GPL-3.0-or-later licensing and independent implementation
 
 The project is licensed under the GNU General Public License, version 3 or (at your option)
-any later version, with the additional terms under section 7 recorded in [`NOTICE`](NOTICE)
-(author attribution, modified versions marked as different, no rights to the project's name
-and icon). [`LICENSE`](LICENSE) holds the unmodified GPL text; never edit it, and never weaken,
-drop or reword the additional terms without the owner's decision. New project-owned files that
-carry a header use `SPDX-License-Identifier: GPL-3.0-or-later`.
+any later version, with the additional terms under section 7 recorded in
+[`ADDITIONAL_TERMS`](ADDITIONAL_TERMS) (author attribution, modified versions marked as different
+with their own application ID, no rights to the project's name and icon).
+[`LICENSE`](LICENSE) holds the unmodified GPL text; never edit it, and never weaken, drop or
+reword the additional terms without the owner's decision. The owner's other project TilesWM uses
+the same terms; keep both in step. Third-party components are listed in
+[`THIRD_PARTY_NOTICES`](THIRD_PARTY_NOTICES); update it when one is added or removed. Every
+project-owned source file starts with this header (in the file's comment syntax, after a shebang
+or `<!doctype html>`):
+
+```
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+// Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
+```
 
 The project owner's standing requirement is that project-owned work can be distributed
 under GPL-3.0-or-later with those terms and that nothing is shipped unless its provenance,

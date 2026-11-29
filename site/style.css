@@ -1,4 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors */
+/* Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details. */
 :root { color-scheme:light; --paper:#f8f8fa; --ink:#19191d; --muted:#606069; --line:#dddde3; --red:#c4141a; --red-soft:#f9e9eb; --white:#fff; font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; scroll-padding-top:100px; }

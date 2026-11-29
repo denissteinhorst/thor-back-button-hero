@@ -15,17 +15,23 @@ from automated dependency bumps), so the project can be relicensed.
 ## Decision
 
 The project is licensed under GPL-3.0-or-later. `LICENSE` holds the unmodified GPL v3 text so
-that tools and GitHub detect it. `NOTICE` holds the copyright, the "or later" statement and three
-additional terms under GPL section 7:
+that tools and GitHub detect it. `ADDITIONAL_TERMS` holds the copyright, the "or later"
+statement and three additional terms under GPL section 7. `THIRD_PARTY_NOTICES` lists the
+third-party components. The layout and wording are shared with the owner's project TilesWM, so
+both projects go out under the same terms:
 
-1. **7(b):** copies and modified versions keep `NOTICE` and the copyright notices; a modified
-   version credits "Thor Back Button Hero" by Denis Steinhorst with a link to the repository.
-2. **7(c):** a modified version is marked as changed, is not presented as the original or an
-   official release, and when distributed uses its own name, icon and Android application ID.
-3. **7(e):** no rights to the names "Back Button Hero" / "Thor Back Button Hero" or the logo.
+1. **7(b):** every conveyed version, modified or not, keeps the attribution "Based on Thor Back
+   Button Hero by Denis Steinhorst" with the repository link in its legal notices, and keeps all
+   copyright notices, `ADDITIONAL_TERMS` and `LICENSE`.
+2. **7(c):** a modified version is marked as changed, is not presented as the original, an
+   official release or endorsed by the author, and when distributed uses its own Android
+   application ID.
+3. **7(e):** no rights to the names "Thor Back Button Hero" / "Back Button Hero", the logo or the
+   app icon; forks use their own, unless the owner gives written permission.
 
-Project-owned files that carry a header use `SPDX-License-Identifier: GPL-3.0-or-later`. Copies
-obtained before the change, including releases up to 2.1.1, stay available under 0BSD.
+Every project-owned source file carries an SPDX header with the copyright line. The app shows the
+copyright, the license, the missing warranty and a link to the license text under "Update & Help".
+Copies obtained before the change, including releases up to 2.1.1, stay available under 0BSD.
 
 ## Consequences
 

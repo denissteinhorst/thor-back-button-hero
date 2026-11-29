@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+// Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 // Self-contained demo contract checks. Uses only Node's standard library.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

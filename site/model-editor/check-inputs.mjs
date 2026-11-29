@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+// Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 import { registerHooks } from 'node:module';
 import assert from 'node:assert/strict';
 registerHooks({resolve(specifier,context,next){return next(specifier==='three'?new URL('./vendor/three.module.js',import.meta.url).href:specifier,context);}});

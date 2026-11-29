@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """Raw screen frames: binary-safe capture, strict header validation and masked exact comparison.
 
 `screencap` without `-p` writes a little-endian header of four uint32 fields (width, height, pixel

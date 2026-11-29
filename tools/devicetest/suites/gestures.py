@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """Back's own gestures: single, double, tap-and-hold and hold, with their timing. Layered tests press
 d.modifier, so they also prove dual mode's Home layer; the dual tests at the end check how the two
 layers live side by side (docs/HOME-DUAL-MODE.md)."""

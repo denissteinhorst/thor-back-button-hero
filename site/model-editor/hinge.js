@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+// Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 export const HINGE_DETENTS=Object.freeze([120,150,180]);
 
 // A small capture zone gives each mechanical stop a crisp arrival while keeping

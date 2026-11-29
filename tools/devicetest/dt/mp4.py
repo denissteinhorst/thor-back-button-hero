@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """The tracks of an MP4 file, read from its boxes: handler, codec, duration and, for audio, sample
 rate and channel count. Only what the recording checks need; anything malformed raises Mp4Error."""
 

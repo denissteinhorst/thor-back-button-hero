@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """The complete on-device test of Back Button Hero, driven over adb on a connected AYN Thor.
 
   python3 tools/devicetest/run.py --full            every area, layered tests in both of dual mode's layers

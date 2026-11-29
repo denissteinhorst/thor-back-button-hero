@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """The checks that disturb the device most, run last: AYN's choice prompt, switching a screen off
 and on, and the controller style, which recreates the pad under every app."""
 

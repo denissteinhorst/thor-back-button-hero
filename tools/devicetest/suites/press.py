@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """A "Press button" hotkey holds a pad button through the helper's clone for as long as its trigger.
 
 The clone is watched with getevent: the pressed button must go down after the trigger and come up only

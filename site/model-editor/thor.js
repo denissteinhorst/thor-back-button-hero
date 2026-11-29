@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+// Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 // Independent photo-based reconstruction. Units: mm; x right, y up, z toward player.
 import * as THREE from 'three';
 import { roundedOutline, controlOutline, circularHole, slotHole, capsuleOutline, capsuleHole, extrude, shellWall, bowlGeometry, dpadGeometry, triggerOutline, triggerGeometry, bumperOutline, shoulderGeometry, hingeCheekGeometry, caseJoinGeometry, aynBridgeGeometry, AYN_SLOPE } from './geometry.js';

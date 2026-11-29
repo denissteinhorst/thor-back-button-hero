@@ -1,0 +1,56 @@
+Thor Back Button Hero: Additional Terms under Section 7 of the GNU GPL v3
+=========================================================================
+
+Copyright (C) 2026 Denis Steinhorst and Thor Back Button Hero contributors
+
+Thor Back Button Hero is free software: you can redistribute it and/or
+modify it under the terms of the GNU General Public License as published
+by the Free Software Foundation, either version 3 of the License, or (at
+your option) any later version (see LICENSE). It is distributed in the
+hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
+implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+As permitted by Section 7 of the GNU GPL v3, the following additional
+terms apply to Thor Back Button Hero and to every work based on it.
+
+
+1. Author attribution (Section 7(b))
+
+   Any conveyed version of Thor Back Button Hero, modified or unmodified,
+   must preserve the following attribution in its Appropriate Legal
+   Notices, for example in an "About" screen or wherever the program shows
+   its copyright and license information:
+
+       Based on Thor Back Button Hero by Denis Steinhorst
+       https://github.com/denissteinhorst/thor-back-button-hero
+
+   All existing copyright notices in the source code and documentation,
+   this file and the LICENSE file must be preserved as well.
+
+
+2. Marking of modified versions (Section 7(c))
+
+   Modified versions must be marked in a reasonable way as different from
+   the original version, and must not be presented as the original Thor
+   Back Button Hero, as an official release, or as published or endorsed
+   by its author. A distributed modified version must use an Android
+   application ID different from "dev.steinhorst.backbuttonhero", so that
+   it never installs over or updates the original.
+
+
+3. Name and logo (Section 7(e))
+
+   This license grants no rights to use the names "Thor Back Button Hero"
+   and "Back Button Hero" or the Thor Back Button Hero logo and app icon
+   as trade names, trademarks or service marks. Modified versions must
+   therefore be distributed under a different name and with a different
+   logo and app icon, unless Denis Steinhorst has given written
+   permission. Stating that a work is based on Thor Back Button Hero, as
+   required by term 1, is permitted.
+
+
+Earlier versions
+
+   Copies obtained before the change to the GNU GPL, including the
+   releases up to and including 2.1.1, were published under the BSD Zero
+   Clause License (0BSD) and remain available under it.

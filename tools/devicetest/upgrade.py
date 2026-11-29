@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """In-place update on the attached Thor, inside the recovery transaction (S7, oracle F5).
 
   python3 tools/devicetest/upgrade.py [--serial SERIAL] [--apk CANDIDATE.apk]

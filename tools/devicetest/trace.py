@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """Gesture trace builds: a debug APK of a pinned revision with DEBUG_GESTURES switched on, so the
 service logs every Back decision. Built in a temporary worktree, never in this checkout, and cached
 by source tree, trace patch and JDK, not by commit alone; the applied diff and the APK hash are kept

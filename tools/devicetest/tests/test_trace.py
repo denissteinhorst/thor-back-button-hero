@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """The trace normalizer hides only what varies between runs: a wrong display, a missing, duplicate or
 reordered effect, or two ids collapsed into one still differ."""
 

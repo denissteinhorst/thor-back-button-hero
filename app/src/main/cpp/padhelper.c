@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+// Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 // Root input helper for Back + D-pad shortcuts (see docs/HELPER.md).
 //
 // The Thor's D-pad reports only ABS_HAT0X/Y, which never reaches an accessibility service, and the

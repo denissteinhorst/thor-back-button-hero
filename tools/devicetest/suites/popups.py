@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """Do Not Disturb's "Try to hide all pop-ups" option: while Do Not Disturb is on, SystemUI's toast app-op is
 ignored, heads-up notifications are off and the app's own notices stay quiet; Do Not Disturb off, a pause, the
 process's death and the next start each put the values back. Without the option Do Not Disturb leaves them."""

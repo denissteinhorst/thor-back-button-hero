@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 # Proves that every static contract check rejects a deliberate fault. Each case runs one check against
 # a broken copy (never the repository's own files) and must FAIL; the untouched baseline must PASS.
 # Usage: tools/contract/selftest.sh

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """Window actions: launching apps, Home, Back, both Recents, swapping and the controller route.
 
 Two stock apps stand in for games: Settings and Gallery. Neither holds anything of the owner's

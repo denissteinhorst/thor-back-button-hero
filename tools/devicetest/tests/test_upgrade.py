@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """The update check reads fixtures exactly, writes every entry it claims to, and counts a service that
 needed help after the update as a failure, never as a pass."""
 

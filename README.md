@@ -456,17 +456,30 @@ that way. It is licensed under the [GNU General Public License v3.0 or later](LI
 (GPL-3.0-or-later): you may use, study, share and change it, and every copy or modified version
 you pass on must stay under the same license and come with its source code.
 
-[NOTICE](NOTICE) adds three terms under section 7 of the GPL:
+[ADDITIONAL_TERMS](ADDITIONAL_TERMS) adds three terms under section 7 of the GPL. If you
+distribute the app or a modified version:
 
-- **Credit the original.** Forks keep the copyright notices and `NOTICE`, and say in their README
-  that they are based on Thor Back Button Hero, with a link to this repository.
-- **Mark changes.** A modified version must not be presented as the original or as an official
-  release. A distributed fork uses its own name, its own icon and its own Android application ID.
-- **No name rights.** The names "Back Button Hero" and "Thor Back Button Hero" and the logo are
-  not licensed for other products.
+- The complete source code must be available under the same license, so the app and every fork
+  stay open source.
+- Keep the attribution **"Based on Thor Back Button Hero by Denis Steinhorst"** with a link to this
+  repository wherever your version shows its license information, and keep all copyright notices.
+- Mark modified versions as different from the original; never present them as the original or as
+  an official release.
+- Use your own name, logo and app icon (see [Trademark](#trademark)), and your own Android
+  application ID instead of `dev.steinhorst.backbuttonhero`.
+
+Third-party components keep their own licenses, listed in [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).
 
 Versions published before the switch, up to and including 2.1.1, were released under 0BSD and
 remain available under it.
+
+## Trademark
+
+The names "Thor Back Button Hero" and "Back Button Hero", the logo and the app icon identify the
+original project and are not covered by the open source license. Forks and modified versions must
+use a different name, logo and app icon. Saying that your project is "based on Thor Back Button
+Hero" is welcome and required by the license. For any other use of the name or logo, please ask
+first.
 
 <!-- SHIELD DEFINITIONS -->
 [ci-shield]: https://img.shields.io/github/actions/workflow/status/denissteinhorst/thor-back-button-hero/ci.yml?branch=main&style=for-the-badge&label=CI

@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+// Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 export const DURATION=30;
 export const CHAPTERS=[[0,'Version 2.0'],[4.4,'Hold Back'],[8,'Back-Button Mode'],[13,'Dual-Mode'],[19,'Top features'],[26,'Transition'],[28,'Endcard']];
 export const CODE=['↑','↑','↓','↓','←','→','←','→','B','A'];

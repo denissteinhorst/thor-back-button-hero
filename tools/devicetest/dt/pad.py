@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """Builds root shell scripts that press the Thor's controller like a finger would.
 
 Events are written into AYN's pad device: while the root input helper runs, through the helper's

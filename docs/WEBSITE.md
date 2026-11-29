@@ -152,7 +152,7 @@ quality. They are not part of `./tools/verify.sh`.
 ## Provenance and licenses
 
 Project-owned HTML, CSS, JavaScript, copy, illustrations, motion and the Thor model are
-independently authored under the repository's GPL-3.0-or-later license (see `NOTICE`). Early design exploration used public
+independently authored under the repository's GPL-3.0-or-later license (see `ADDITIONAL_TERMS`). Early design exploration used public
 sites only as high-level references for hierarchy and interaction, without taking code, copy or
 artwork. `site/model-editor/vendor/` holds unmodified Three.js 0.180.0 files
 (`three.module.js`, `three.core.js`, `OrbitControls.js`, `RoundedBoxGeometry.js`). Three.js stays

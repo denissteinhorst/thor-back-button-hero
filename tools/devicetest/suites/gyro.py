@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """The gyro hotkey: its notices, and a gyro deflection reaching the game through the pad clone.
 
 A test cannot turn the device, so the debug receiver replaces the gyroscope's readings with fixed

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) Denis Steinhorst and Thor Back Button Hero contributors
+# Thor Back Button Hero is free software; see LICENSE and ADDITIONAL_TERMS for details.
 """Static contract checks for the behavior-preserving refactoring (refactoring plan, oracle catalog A).
 
   contract.py check [--phase S|R] [--only A1,A3]   compare fresh build outputs with the frozen fixtures

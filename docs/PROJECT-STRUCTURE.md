@@ -14,7 +14,8 @@ gitignored and therefore absent here.
 | `art/settings-icons/` | SVG sources of the settings navigation icons that became the `ic_settings_*` vector drawables. |
 | `site/` | The landing page (`index.html`, `style.css`, `script.js`, `assets/`), published through GitHub Pages. `guide.html` is the shared content source and script-free fallback; `hotkey-layers.js` renders the homepage’s Back/Home layers. See [`WEBSITE.md`](WEBSITE.md). `site/app-simulation.html` is a symlink to the docs copy. `site/gesture-explainer.html` redirects the former name there. `site/thor-ad-v2/` contains the final 2.0 clip; `site/model-editor/` contains the standalone 3D editor and shared model/renderer. |
 | `LICENSE` | The unmodified text of the GNU GPL v3. The project is GPL-3.0-or-later ([decision 0007](decisions/0007-gpl-3-or-later-with-section-7-terms.md)); never edit this file. |
-| `NOTICE` | Copyright, the GPL-3.0-or-later statement and the additional terms under GPL section 7 (attribution, marked forks, no name rights); also records that releases up to 2.1.1 stay 0BSD. |
+| `ADDITIONAL_TERMS` | Copyright, the GPL-3.0-or-later statement and the additional terms under GPL section 7 (attribution, marked forks with their own application ID, no name rights), shared in wording with TilesWM; also records that releases up to 2.1.1 stay 0BSD. |
+| `THIRD_PARTY_NOTICES` | The third-party components and their licenses: Kotlin stdlib and JetBrains annotations in the app (Apache-2.0), Three.js on the website (MIT). |
 | `.gitignore` | Excludes build output, IDE files, `local.properties`, and — importantly — `*.keystore`/`*.jks` so a signing key can never be committed. |
 | `settings.gradle.kts` | Gradle settings: declares the single `:app` module and the plugin/dependency repositories. |
 | `build.gradle.kts` | Root build file. Declares the AGP/Kotlin plugin versions, the **`verify`** aggregate task (the one quality gate), and the `installGitHooks` task. |
