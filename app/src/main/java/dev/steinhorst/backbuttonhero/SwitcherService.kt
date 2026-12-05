@@ -975,9 +975,9 @@ class SwitcherService : AccessibilityService(), GestureActions {
             PromptKeys.CONFIRM -> {
                 val root = windowsOnAllDisplays.get(Display.DEFAULT_DISPLAY).orEmpty()
                     .mapNotNull { it.root }.firstOrNull { it.packageName == "com.android.launcher3" }
-                // In the fallback Recents, findFocus keeps answering with the card focused before the D-pad moved.
-                val card = (if (topSession.fallback) root?.let(::focusedTopRecentsCard) else null)
-                    ?: root?.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
+                // findFocus can keep answering with the card focused before the D-pad moved, for seconds (both
+                // Quickstep's launcher Overview and its fallback Recents); the refreshed cards are current.
+                val card = root?.let(::focusedTopRecentsCard) ?: root?.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
                 val description = card?.contentDescription?.toString()
                 val baseline = topLaunch.baseline
                 val task = if (baseline != null && description != null && card.collectionItemInfo != null &&

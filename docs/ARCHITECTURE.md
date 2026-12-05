@@ -907,8 +907,11 @@ and confirming an app card therefore inject Back, which closes it to Home, and t
 front with `RecentsTaskLauncher`: the app Overview was opened over (the first movable top-screen task
 of the launch baseline; over Home, Back alone), or the confirmed card's task, from either screen. The
 pad's confirm does nothing there, so on an action (Screenshot, Close all) it injects a keyboard Enter.
-Accessibility's `findFocus` keeps reporting the card focused before a D-pad move there; the confirmed
-card is read from the refreshed cards instead. A user's own tap on that card can still hang the fallback
+Accessibility's `findFocus` can keep reporting the card focused before a D-pad move for seconds, in the
+fallback activity and in the launcher's own Overview alike (on the Thor seen after a reboot, a confirm
+within about two seconds of the move opened the previous card); the confirmed card is therefore always
+read from the refreshed cards, with `findFocus` only as the fallback when no card holds the focus (an
+action button). A user's own tap on that card can still hang the fallback
 activity (drawn and resumed, no window focused, so touch and buttons do nothing until Home). After
 every fallback session the service therefore checks twice, 800 ms apart, and only Recents still resumed
 without window focus both times count as hung: it presses Home and moves the app Overview was opened
