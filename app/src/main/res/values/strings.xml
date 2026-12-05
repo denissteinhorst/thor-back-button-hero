@@ -805,7 +805,7 @@
     <string name="gyro_calibration_started">Gyro calibration: put the handheld down and leave it still</string>
     <string name="gyro_calibration_failed">Gyro calibration failed: no reliable rest measurement. Previous calibration kept.</string>
     <string name="gyro_service_needed">Enable the Back Button Hero accessibility service to calibrate the gyro.</string>
-    <string name="welcome_title" translatable="false">Back Button Hero 2.0</string>
+    <string name="welcome_title" translatable="false">Back Button Hero %1$s</string>
     <string name="welcome_subtitle">Welcome</string>
     <string name="welcome_features_title">Top features.</string>
     <string name="welcome_features_subtitle">More ways to play.</string>

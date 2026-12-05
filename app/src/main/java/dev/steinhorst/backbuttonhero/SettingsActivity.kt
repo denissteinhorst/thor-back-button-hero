@@ -161,7 +161,7 @@ open class SettingsActivity : Activity() {
         openIndicatorFromIntent()
         ensureNotificationPermission()
         updateCheck().run(this, null)
-        if (!prefs.welcomeSeen) welcomeSheet = WelcomeSheet(this, prefs, ::invalidatePages).also { it.show() }
+        if (!prefs.welcomeSeen) welcomeSheet = WelcomeSheet(this, prefs, appVersionName(), ::invalidatePages).also { it.show() }
     }
 
     override fun onNewIntent(intent: Intent) {

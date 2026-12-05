@@ -73,7 +73,7 @@ collaborate. Files that run as root `app_process` entry points are marked *(root
 | `HomeAsBack.kt` | 63 | The pad's Home key as Back: the first key down owns the one virtual Back until both are released. |
 | `ActionChooser.kt` | 279 | The hotkey action list with "Not set", A–Z entries and a search that also finds options inside groups and AYN tiles. |
 | `GyroSettingsDialog.kt` | 414 | The gyro hotkey's setup popup with a live ball preview beside every switch and slider. |
-| `WelcomeSheet.kt` | 202 | First-start sheet and `startSetup`, the defaults it applies, and whether settings are already customized. |
+| `WelcomeSheet.kt` | 209 | First-start sheet and `startSetup`, the defaults it applies, and whether settings are already customized. |
 | `StatusSummary.kt` | 19 | The arithmetic behind the battery status notice, apart from the battery service. |
 | `NoticeOverlay.kt` | 131 | The service's short messages as one toast-like window that only changes its text, so background rate limits never drop one; muted while Do Not Disturb hides pop-ups. |
 | `SwitcherService.kt` | 1759 | The accessibility service and runtime coordinator. Intercepts Back and the shoulder keycodes, receives Back + D-pad from `PadHelper`/`DpadOverlay`, owns the Android side effects (global actions, display-aware launches, screenshots, controller focus, task-preserving screen swap, Active App Control, exceptions at runtime), captures switcher thumbnails, and creates `SwitcherOverlay`. Delegates Back-key *decisions* to `BackGestureMachine`. |

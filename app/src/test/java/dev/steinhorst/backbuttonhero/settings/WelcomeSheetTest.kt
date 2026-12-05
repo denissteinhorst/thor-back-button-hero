@@ -126,6 +126,15 @@ class WelcomeSheetTest {
     }
 
     @Test
+    fun `the welcome title shows the installed version`() {
+        val activity = open()
+
+        val version = activity.packageManager.getPackageInfo(activity.packageName, 0).versionName
+        val text = ViewTree.describe(latest().window!!.decorView)
+        assertTrue(text.contains("text=\"Back Button Hero $version\""))
+    }
+
+    @Test
     fun `the first start shows the welcome sheet with every top feature`() {
         val activity = open()
 

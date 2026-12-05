@@ -69,10 +69,12 @@ fun SettingsState.isCustomized(): Boolean = copy(macros = emptyList()) != Settin
 /**
  * The 2.0 welcome: an advert for the app with nothing to tap but its one button, then the choice of
  * a start setup. Backing out of either keeps [Prefs.welcomeSeen] false, so both return next time.
+ * The title carries [versionName], the same version the settings show, so it never falls behind.
  */
 class WelcomeSheet(
     private val activity: Activity,
     private val prefs: Prefs,
+    private val versionName: String,
     private val onApplied: () -> Unit,
 ) {
     private var dialog: AlertDialog? = null
@@ -119,7 +121,9 @@ class WelcomeSheet(
             addView(LinearLayout(activity).apply {
                 orientation = LinearLayout.VERTICAL
                 setPaddingRelative(dp(16), 0, 0, 0)
-                addView(text(R.string.welcome_title, 22f, primary, bold = true))
+                addView(text(R.string.welcome_title, 22f, primary, bold = true).apply {
+                    text = activity.getString(R.string.welcome_title, versionName)
+                })
                 addView(text(R.string.welcome_subtitle, 16f, secondary))
             })
         })

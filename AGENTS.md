@@ -325,6 +325,10 @@ A release requires both an increased `versionCode` and a semantic `versionName`.
 must be exactly `v<versionName>` (for example `v1.3.0`). The release workflow enforces
 this and `UpdateChecker` compares the release tag with installed `versionName`.
 
+Every place the app shows its version (the "Version" row in the settings, the welcome sheet
+title) must show the exact installed `versionName`, read from the package at runtime. Never
+hard-code a version number in a string resource.
+
 Never commit a keystore, certificate, password, token, or signing environment value.
 Do not print secret values while diagnosing release builds. Local unsigned releases are
 expected; CI signs from environment-backed GitHub secrets. Do not tag, publish, alter

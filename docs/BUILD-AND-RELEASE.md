@@ -187,8 +187,8 @@ Versioning is semver. Two numbers must move together:
 
 1. Decide the new version. Bump **both** `versionCode` and `versionName` in
    `app/build.gradle.kts`.
-2. Re-record the settings goldens, since the version line is part of them, and confirm
-   the diff contains nothing else:
+2. Re-record the goldens, since the settings version row and the welcome sheet title carry
+   the version, and confirm the diff contains nothing else:
    ```sh
    JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home \
      UPDATE_GOLDENS=1 ./gradlew :app:testDebugUnitTest --rerun-tasks
