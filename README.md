@@ -49,7 +49,7 @@
 
 **Tap, then hold:** Opens the system's Recents on the top screen. *(Timing adjustable.)*
 
-**Hold:** Swaps the apps on the top and bottom screens. *(Timing adjustable.)*
+**Hold:** Swaps the apps on the top and bottom screens, or moves the only open app to the other screen, whichever screen the controller is on. *(Timing adjustable.)*
 
 Each gesture can be switched off in the app's settings.
 
@@ -65,7 +65,7 @@ Hold Back and press another button to run a shortcut. The shoulder buttons **L1,
 - **Home** on the top, bottom or focused screen
 - **Back** sends a normal Android Back.
 - **Recents**: the system Recents on the top screen, the app switcher on the bottom screen, or whichever of the two belongs to the focused screen
-- **Switch both apps** swaps the apps on the top and the bottom screen.
+- **Switch both apps** swaps the apps on the top and the bottom screen. If only one screen has an app open, it moves that app to the other screen. It works whichever screen the controller is on.
 - **Switch to last app** returns to the app you used before on the screen the controller is on (in AYN's Auto mode, the screen you touched last); press again to flip between the two. If that app has been closed, a message says so.
 - **Screenshot** of the top screen, the bottom screen, both, or the focused screen (the one the controller drives when you press the hotkey). Every image uses Android's native screenshot actions; "both" creates one image with the smaller bottom screen centered below the top screen.
 - **Record video** of the top screen, the bottom screen, both, or the focused screen, with optional microphone and push-to-talk voice. Press again to stop; videos are saved under Videos/BBH-Records. A recording also ends when the screens go off.
@@ -77,7 +77,7 @@ Hold Back and press another button to run a shortcut. The shoulder buttons **L1,
 - **Brightness up / down** on both screens, only the top, only the bottom, or the focused screen.
 - **Media control:** play / pause, next track and previous track for whatever is playing music or podcasts, without leaving the game.
 - **Set controller focus** to the top or bottom screen, either as a toggle or fixed to one screen, or hand it to AYN's **Auto** mode, where the controller follows the screen you touched last. Toggling while Auto is active locks the screen the controller is not on. A short pictogram confirms the active screen; for Auto it shows both screens lit with an AUTO label. Its position (a 3 × 3 grid), display time, and visibility can be set; tapping the pictogram opens these settings.
-- **Switch active app** moves the foreground app on the controller/input screen to the other screen. The other app stays there in the background. **Gamepad focus follows the app** is enabled by default and can be switched off for each hotkey; AYN Auto-lock stays enabled when in use.
+- **Switch active app** moves the foreground app on the controller/input screen to the other screen. The other app stays there in the background. To move apps without changing the controller focus first, use **Switch both apps**. **Gamepad focus follows the app** is enabled by default and can be switched off for each hotkey; AYN Auto-lock stays enabled when in use.
 - **Active App Control** minimizes the app in front (as if you swiped up), force-closes it, or restarts it on the same screen, on the top screen, the bottom screen, both, the focused screen, or asks each time. "Ask" opens a small prompt on the screen the controller is on, which you steer with the D-pad or stick. **Force-Close and Restart end the app immediately and do not save anything for you, so unsaved progress and files can be lost.** For a fixed screen it can optionally ask first.
 - **Close Apps** ends every app on the chosen screens at once, or only the ones in the background. It asks first unless you switch that off.
 - **Power Menu** opens Android's power dialog, ready for the D-pad. **Standby** switches the screens off like a short press of the power button, optionally after asking.

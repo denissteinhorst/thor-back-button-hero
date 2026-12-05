@@ -102,7 +102,7 @@
     <string name="search_keywords_recents">upper, main screen, recents, multitasking</string>
     <string name="search_keywords_switcher">lower, second screen, recents, multitasking</string>
     <string name="search_keywords_recents_focused">focused, active screen, controller, recents, multitasking</string>
-    <string name="search_keywords_swap_apps">swap, flip, exchange, screen swap, swap screens, dual screen</string>
+    <string name="search_keywords_swap_apps">swap, flip, exchange, screen swap, swap screens, dual screen, move app, other screen</string>
     <string name="search_keywords_last_app">alt tab, previous app, back and forth, quick switch, flip apps</string>
     <string name="search_keywords_screenshot">screen capture, screengrab, snapshot, capture, print screen, picture</string>
     <string name="search_keywords_record_video">screen recording, clip, gameplay, capture, record, let\'s play, commentary</string>
@@ -712,7 +712,7 @@
     <string name="action_desc_home">Goes to the home screen.</string>
     <string name="action_desc_back">Sends a normal Android Back.</string>
     <string name="action_desc_app_switcher">Opens your recent apps on the chosen screen.</string>
-    <string name="action_desc_swap_apps">Swaps the apps on the top and bottom screen.</string>
+    <string name="action_desc_swap_apps">Swaps the apps on the top and bottom screen, or moves the only open app to the other screen. Works whichever screen the controller is on.</string>
     <string name="action_desc_screenshot">Saves a screenshot.</string>
     <string name="action_desc_record_video">Records the screen, with push-to-talk voice.</string>
     <string name="action_desc_macro">Plays a recorded button sequence.</string>
@@ -722,7 +722,7 @@
     <string name="action_desc_brightness">Changes screen brightness.</string>
     <string name="action_desc_media">Controls music or podcasts without leaving the game.</string>
     <string name="action_desc_controller_focus">Moves gamepad input between the screens.</string>
-    <string name="action_desc_switch_app">Moves the app you\'re playing to the other screen.</string>
+    <string name="action_desc_switch_app">Moves the app on the controller\'s screen to the other screen.</string>
     <string name="action_desc_app_control">Minimizes, closes or restarts the app you\'re playing.</string>
     <string name="action_desc_close_apps">Clears running apps in one press.</string>
     <string name="action_desc_power">Opens the power menu or sleeps the device.</string>

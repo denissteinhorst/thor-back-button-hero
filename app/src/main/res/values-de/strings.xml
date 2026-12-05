@@ -101,7 +101,7 @@
     <string name="search_keywords_recents">oben, Hauptbildschirm, Recents, Multitasking</string>
     <string name="search_keywords_switcher">unten, Zweitbildschirm, Recents, Multitasking</string>
     <string name="search_keywords_recents_focused">fokussiert, aktiver Bildschirm, Controller, Recents, Multitasking</string>
-    <string name="search_keywords_swap_apps">tauschen, Swap, Screen Swap, Bildschirme tauschen, Dual Screen, umdrehen</string>
+    <string name="search_keywords_swap_apps">tauschen, Swap, Screen Swap, Bildschirme tauschen, Dual Screen, umdrehen, verschieben, anderer Bildschirm</string>
     <string name="search_keywords_last_app">Alt-Tab, vorherige App, hin und her, Quick Switch, zurückspringen</string>
     <string name="search_keywords_screenshot">Bildschirmfoto, Screeni, Foto, Snapshot, Capture, Bild speichern, Druck</string>
     <string name="search_keywords_record_video">Bildschirmaufnahme, aufzeichnen, Clip, Gameplay, Recording, Let\'s Play, Capture, Kommentar</string>
@@ -710,7 +710,7 @@
     <string name="action_desc_home">Wechselt zum Startbildschirm.</string>
     <string name="action_desc_back">Sendet ein normales Android-Zurück.</string>
     <string name="action_desc_app_switcher">Öffnet die letzten Apps auf dem gewählten Bildschirm.</string>
-    <string name="action_desc_swap_apps">Tauscht die Apps auf oberem und unterem Bildschirm.</string>
+    <string name="action_desc_swap_apps">Tauscht die Apps auf oberem und unterem Bildschirm oder verschiebt die einzige offene App auf den anderen. Egal, welchen Bildschirm der Controller steuert.</string>
     <string name="action_desc_screenshot">Speichert einen Screenshot.</string>
     <string name="action_desc_record_video">Nimmt den Bildschirm auf, mit Push-to-Talk-Stimme.</string>
     <string name="action_desc_macro">Spielt eine aufgezeichnete Tastenfolge ab.</string>
@@ -720,7 +720,7 @@
     <string name="action_desc_brightness">Ändert die Bildschirmhelligkeit.</string>
     <string name="action_desc_media">Steuert Musik oder Podcasts, ohne das Spiel zu verlassen.</string>
     <string name="action_desc_controller_focus">Verschiebt die Gamepad-Eingabe zwischen den Bildschirmen.</string>
-    <string name="action_desc_switch_app">Verschiebt die laufende App auf den anderen Bildschirm.</string>
+    <string name="action_desc_switch_app">Verschiebt die App auf dem Bildschirm des Controllers auf den anderen.</string>
     <string name="action_desc_app_control">Minimiert, beendet oder startet die laufende App neu.</string>
     <string name="action_desc_close_apps">Schließt laufende Apps mit einem Tastendruck.</string>
     <string name="action_desc_power">Öffnet das Ein/Aus-Menü oder versetzt das Gerät in Standby.</string>

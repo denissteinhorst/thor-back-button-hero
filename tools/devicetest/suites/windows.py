@@ -133,6 +133,30 @@ def swap(d):
         _clean(d)
 
 
+@test("windows", "Swap apps moves the only open app to the other screen while the controller drives the empty one")
+def swap_single(d):
+    _clean(d)
+    try:
+        d.keyevent("KEYCODE_HOME", d.top)
+        d.sh(f"am start --display {d.bottom} -a android.intent.action.MAIN -c android.intent.category.SECONDARY_HOME")
+        time.sleep(1.0)
+        d.start_app(SETTINGS, d.top)
+        d.bind(KEY, "@swap_apps")
+        for target, source in ((d.bottom, d.top), (d.top, d.bottom)):
+            d.focus(target)
+            # The service learns about apps from window events; give it the moment it needs.
+            time.sleep(0.8)
+            _press(d)
+            _front(d, target, "com.android.settings", 8)
+            d.eventually(lambda: "com.android.settings" not in d.resumed().get(source, ""), 4,
+                         f"Settings is still in front on display {source}")
+            if d.route() != target:
+                raise Fail(f"the swap changed the controller route to {d.route()}, expected display {target}")
+            d.wait_toasts_gone(2)
+    finally:
+        _clean(d)
+
+
 @test("windows", "Hold Back swaps the apps of both screens")
 def hold_swap(d):
     _clean(d)
