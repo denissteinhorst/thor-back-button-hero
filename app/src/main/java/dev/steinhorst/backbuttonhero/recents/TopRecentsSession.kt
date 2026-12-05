@@ -32,6 +32,9 @@ class TopRecentsSession(private val handler: Handler, private val host: Host) {
         fun navigate(direction: DpadDirection)
         /** Runs on a worker: injects Back into Quickstep; false if the root path failed. */
         fun injectBack(): Boolean
+        /** Overview is Quickstep's fallback Recents, whose Back always goes Home: closes them and brings the app
+         *  Overview was opened over back in front. False without such an app; Back then closes them as usual. */
+        fun returnFromFallback(): Boolean
         fun globalBack()
         fun cancelLaunch()
         /** The session is over: give back the controller focus it took. */
@@ -51,6 +54,9 @@ class TopRecentsSession(private val handler: Handler, private val host: Host) {
     var backClosePending = false
         private set
     private var focusPrimed = false
+    /** The last Overview snapshot came from Quickstep's fallback Recents (another app is home). */
+    var fallback = false
+        private set
     private var inputReady = false
     private var focusWorkerRunning = false
     private var focusVersion = 0
@@ -83,6 +89,7 @@ class TopRecentsSession(private val handler: Handler, private val host: Host) {
         closing = false
         closeBacks = 0
         closeBackRunning = false
+        fallback = false
     }
 
     /** Quickstep was asked to open; wait briefly for its first state. */
@@ -111,6 +118,7 @@ class TopRecentsSession(private val handler: Handler, private val host: Host) {
         closing = false
         closeBacks = 0
         closeBackRunning = false
+        fallback = false
         handler.removeCallbacks(stateRunnable)
     }
 
@@ -178,6 +186,11 @@ class TopRecentsSession(private val handler: Handler, private val host: Host) {
      */
     private fun injectCloseBack() {
         closeBacks++
+        if (fallback && host.returnFromFallback()) {
+            closeBackAt = SystemClock.uptimeMillis()
+            scheduleStateCheck(TopRecentsLauncher.EVENT_SETTLE_MS)
+            return
+        }
         closeBackRunning = true
         val session = token
         Thread {
@@ -253,6 +266,7 @@ class TopRecentsSession(private val handler: Handler, private val host: Host) {
                 val snapshot = TopRecentsState.parse(state)
                 snapshot.cardBounds?.let { cardBounds = it }
                 val overview = state?.let { snapshot.overview }
+                if (overview == true) fallback = snapshot.fallback
                 // Window events bring checks forward; a Back is repeated only after the full wait.
                 val closeWait = CLOSE_RETRY_MS - (SystemClock.uptimeMillis() - closeBackAt)
                 when {

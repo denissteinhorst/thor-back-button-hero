@@ -303,8 +303,15 @@ class Device:
             "mic": self.microphone_blocked(),
             "volume": self.volume()[0],
             "brightness": self.brightness(),
+            # A test that sets another home app (the fallback Recents) must never leave it behind.
+            "home": self.home_activity(),
         }
         return state
+
+    def home_activity(self):
+        """The default home activity, as package/activity."""
+        out = self.sh("cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME")
+        return out.splitlines()[-1].strip() if out else ""
 
     def restore_system(self, state, passes=3, settle=1.0):
         """Writes the saved system values back until they hold. AYN reacts to some of them on its own
@@ -334,6 +341,10 @@ class Device:
                          else f"settings put global {HEADS_UP} {shlex.quote(popups['heads_up'])}")
         if popups and self.toast_mode() != popups["toast"]:
             lines.append(f"appops set {TOAST_OP} {shlex.quote(popups['toast'])}")
+        # A state saved by an older harness has no home value.
+        home = state.get("home")
+        if home and self.home_activity() != home:
+            self.sh(f"cmd package set-home-activity {shlex.quote(home)}")
         if self.microphone_blocked() != state["mic"]:
             lines.append(f"cmd sensor_privacy {'enable' if state['mic'] else 'disable'} 0 microphone")
         if lines:
@@ -495,7 +506,7 @@ class Device:
 
     def system_differences(self, saved):
         now = self.snapshot_system()
-        out = [f"{k}: saved {saved[k]!r} now {now[k]!r}" for k in ("system", "props", "zen", "popups", "mic", "volume")
+        out = [f"{k}: saved {saved[k]!r} now {now[k]!r}" for k in ("system", "props", "zen", "popups", "mic", "volume", "home")
                if k in saved and saved[k] != now[k]]
         if any(abs(a - b) > 0.005 for a, b in zip(saved["brightness"], now["brightness"])):
             out.append(f"brightness: saved {saved['brightness']} now {now['brightness']}")

@@ -20,6 +20,9 @@ from dt.pad import Seq
 from dt.runner import Skip, test
 
 from .common import IISU, NEO, end_frontend_panel, frontend_panel, helper_settled, only_frontend
+from .windows import (FALLBACK_RECENTS, GALLERY, SETTINGS, _clean, _dpad, _fallback_closed,
+                      _fallback_left_to, _focused_card, _focused_window, _home_tasks, _other_homes, _press, _recents_block,
+                      _select_card)
 
 KEY = "face_y"
 HIDDEN, SHOWN = "0x8", "0x0"
@@ -319,6 +322,102 @@ def cocoon_swap(d):
     finally:
         _launchers(d)
         d.stop_app(COCOON)
+
+
+@test("frontends", "With every other home app, the D-pad moves through top Recents, Back returns to the app, confirm opens one and repeated opening never freezes")
+def recents_other_home(d):
+    """Another home app (a frontend such as IISU, ES-DE, NeoStation, Cocoon or AYN's Odin launcher) makes Quickstep
+    show Overview in its fallback RecentsActivity, which the controller session must recognise and focus. Back there
+    would go Home; the session brings back the app instead, as with Quickstep as home. Every installed home app is
+    checked, one at a time, and the failures are reported together. It runs after the windows area, whose Switch to
+    last app tests read the per-screen app history the frontends enter, and after the IISU checks, which a just
+    force-stopped IISU can fail. The home and recents tasks the switches create are removed afterwards."""
+    homes = _other_homes(d)
+    if not homes:
+        raise Skip("no home app other than Quickstep is installed")
+    original = d.home_activity()
+    before = _home_tasks(d)
+    failures = []
+    try:
+        for home in homes:
+            try:
+                _recents_with_home(d, home, original)
+                d.log(f"    {home}: ok")
+            except Fail as e:
+                failures.append(f"{home}: {e}")
+                d.log(f"    {home}: {e}")
+    finally:
+        d.sh(f"cmd package set-home-activity {original}")
+        d.keyevent("KEYCODE_HOME", d.top)
+        _clean(d)
+        # Each home app leaves a home task (and Quickstep its fallback Recents task) in Recents; later runs' Switch
+        # to last app and Launch app checks fail over them. Only tasks this test created go.
+        for task in _home_tasks(d) - before:
+            d.sh(f"am stack remove {task}")
+    if failures:
+        raise Fail("; ".join(failures))
+
+
+def _recents_with_home(d, home, original):
+    _clean(d)
+    try:
+        d.sh(f"cmd package set-home-activity {home}")
+        if d.home_activity() != home:
+            raise Fail(f"the home app did not change: {d.home_activity()}")
+        # The new home comes up first, as on a device in use; an app started while it is still starting can lose
+        # the screen to it.
+        d.keyevent("KEYCODE_HOME", d.top)
+        time.sleep(1.5)
+        d.start_app(GALLERY, d.top)
+        time.sleep(0.8)
+        d.start_app(SETTINGS, d.top)
+        d.focus(d.top)
+        d.bind(KEY, "@recents")
+        _press(d)
+        d.eventually(lambda: "mHasWindowFocus=true" in _recents_block(d) and FALLBACK_RECENTS in d.resumed().get(d.top, ""), 6,
+                     f"the fallback Recents did not take the focus: {d.resumed().get(d.top)}")
+        _select_card(d, 0)
+        _dpad(d, "left")
+        d.eventually(lambda: _focused_card(d) == 1, 3, f"Left did not move to the previous card: {_focused_card(d)}")
+        d.press(Seq().tap(pad.BACK))
+        # The app comes back in front of Overview with the input focus (a task merely moved to the front would stay
+        # below the Recents task while the dump still lists the app as resumed).
+        d.eventually(lambda: _fallback_closed(d, "com.android.settings"), 6,
+                     f"Back left the fallback Recents in front: {_focused_window(d, d.top)}")
+        d.eventually(lambda: not d.own_windows(d.top), 5, f"Back left the Recents session open: {d.own_windows(d.top)}")
+
+        _press(d)
+        d.eventually(lambda: FALLBACK_RECENTS in d.resumed().get(d.top, ""), 6, "the fallback Recents did not reopen")
+        _select_card(d, 1)
+        d.press(Seq().tap(d.confirm_key()))
+        d.eventually(lambda: _fallback_closed(d, "com.android.gallery3d"), 6,
+                     f"confirm did not open Gallery from the fallback Recents: {_focused_window(d, d.top)}")
+        if d.route() != d.top:
+            raise Fail(f"the controller left the top screen: {d.route()}")
+
+        # Opening and closing again and again: from the second time on, a card launch from the fallback Recents
+        # after the focus handoff left no window focused (frozen touch and buttons), so nothing may be launched
+        # from them, and a user's tap on that card is rescued.
+        for turn in range(3):
+            _press(d)
+            d.eventually(lambda: "mHasWindowFocus=true" in _recents_block(d), 6, f"open {turn + 2}: the fallback Recents took no focus")
+            d.press(Seq().tap(d.cancel_key() if turn % 2 else pad.BACK))
+            _fallback_left_to(d, "com.android.gallery3d", f"close {turn + 2}")
+            d.eventually(lambda: not d.own_windows(d.top), 5, f"close {turn + 2} left the Recents session open")
+        for turn in range(2):
+            _press(d)
+            d.eventually(lambda: "mHasWindowFocus=true" in _recents_block(d), 6, f"open for tap {turn + 1}: no focus")
+            # The card of the app Overview was opened over sits in the centre of the top screen; the tap comes once the
+            # session has settled its card focus, as a finger would.
+            time.sleep(1.0)
+            d.sh(f"input -d {d.top} tap 960 450")
+            _fallback_left_to(d, "com.android.gallery3d", f"tap {turn + 1} on the centred card")
+    finally:
+        # The original home comes back before the next home app's _clean: a frontend that is still home restarts
+        # (with NeoStation's bottom panel) as soon as it is stopped. Stopping it is _clean's: NeoStation's
+        # accessibility service needs its careful stop.
+        d.sh(f"cmd package set-home-activity {original}")
+        d.keyevent("KEYCODE_HOME", d.top)
 
 
 @test("frontends", "Hold-to-swap is refused while the frontend owns a bottom panel, shown or hidden")

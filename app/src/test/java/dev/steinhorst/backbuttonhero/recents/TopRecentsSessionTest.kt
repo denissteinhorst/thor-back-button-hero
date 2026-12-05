@@ -31,6 +31,8 @@ class TopRecentsSessionTest {
     private val navigated = mutableListOf<DpadDirection>()
     private val swipes = mutableListOf<() -> Unit>()
     @Volatile private var backs = 0
+    private var returns = 0
+    private var canReturn = true
 
     @Suppress("DEPRECATION")
     private val card = AccessibilityNodeInfo.obtain().apply { isFocused = true }
@@ -44,6 +46,7 @@ class TopRecentsSessionTest {
         override fun swipeUp(bounds: TopRecentsState.CardBounds, done: () -> Unit): Boolean { swipes += done; return true }
         override fun navigate(direction: DpadDirection) { navigated += direction }
         override fun injectBack(): Boolean { backs++; return true }
+        override fun returnFromFallback(): Boolean { returns++; return canReturn }
         override fun globalBack() = Unit
         override fun cancelLaunch() = Unit
         override fun end() { ends++ }
@@ -188,7 +191,56 @@ class TopRecentsSessionTest {
         assertEquals(0, ends)
     }
 
+    /** Opened and focused in Quickstep's fallback Recents (another app is home). */
+    private fun readyFallbackSession() {
+        session.start()
+        session.opened()
+        startQuery()
+        states.put(FALLBACK_UNFOCUSED)
+        focusSteps.put(true)
+        focusSteps.put(true)
+        startQuery()
+        states.put(FALLBACK_FOCUSED)
+        pump()
+    }
+
+    @Test
+    fun `the D-pad reaches the fallback Recents of another home app`() {
+        readyFallbackSession()
+        assertTrue(session.confirmed)
+        session.press(DpadDirection.LEFT)
+        assertEquals(listOf(DpadDirection.LEFT), navigated)
+        assertEquals(0, ends)
+    }
+
+    @Test
+    fun `closing the fallback Recents brings back the app instead of a Back that goes Home`() {
+        readyFallbackSession()
+        session.close()
+        pump { returns == 1 }
+        assertEquals(1, returns)
+        assertEquals(0, backs)
+        answerUntil(FALLBACK_CLOSED) { ends > 0 }
+        assertEquals(1, ends)
+        assertEquals("closed: nothing further", 1, returns)
+    }
+
+    @Test
+    fun `over Home the fallback Recents closes with Back as usual`() {
+        canReturn = false
+        readyFallbackSession()
+        session.close()
+        pump { backs == 1 }
+        assertEquals(1, backs)
+        assertEquals(1, returns)
+    }
+
     private companion object {
+        const val FALLBACK = "ACTIVITY com.android.launcher3/.uioverrides.QuickstepLauncher|mResumed=false mStopped=true|mState:Normal|" +
+            "ACTIVITY com.android.launcher3/com.android.quickstep.RecentsActivity|"
+        const val FALLBACK_FOCUSED = FALLBACK + "mResumed=true mStopped=false|mHasWindowFocus=true|TaskView{1 VFED..... .F...... 100,200-500,700}|"
+        const val FALLBACK_UNFOCUSED = FALLBACK + "mResumed=false mStopped=false|mHasWindowFocus=false|TaskView{1 V.ED..... ........ 100,200-500,700}|"
+        const val FALLBACK_CLOSED = FALLBACK + "mResumed=false mStopped=true|mHasWindowFocus=false|"
         const val FOCUSED = "mState:Overview|mResumed=true|mHasWindowFocus=true|TaskView{1 VFED..... .F...... 100,200-500,700}|"
         const val UNFOCUSED = "mState:Overview|mResumed=true|mHasWindowFocus=true|TaskView{1 V.ED..... ........ 100,200-500,700}|"
         const val CLOSED = "mState:Normal|mResumed=true|mHasWindowFocus=true|"

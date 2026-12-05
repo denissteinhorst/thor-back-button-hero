@@ -151,6 +151,7 @@ Every stored action value, derived from `Prefs.KNOWN_ACTIONS` + `Ayn.ACTIONS` (5
 | F-TRC-1 | Tap-then-hold opens system Recents over the top screen's app | T | TopRecentsState | windows: top Recents opens | B6 | S5/S6 | R6 | H | JVM+DEV |
 | F-TRC-2 | Controller navigation through Quickstep's native path; up closes one card; no autonomous step | T | TopRecentsNavigation, TopRecentsBack, TopRecentsSession | windows: controller opens from top Recents; D-pad, up removes a task, Back closes | C8b, C8d, C8e | —/S6 | R6 | H | JVM+DEV |
 | F-TRC-3 | Selecting a bottom app moves its task to the top; launchers never move; focus restored | TB | RecentsSelection, TaskMovePolicy | windows: controller opens from top Recents | C2b, C8d | —/S6 | R6 | H | JVM+DEV |
+| F-TRC-4 | With another home app (any frontend or launcher), Quickstep's fallback Recents is recognized and focused: D-pad works, Back returns to the app, confirm opens one; repeated opening, closing and tapping the card never leaves touch and buttons frozen | T | TopRecentsState, TopRecentsSession | frontends: with every other home app, the D-pad moves through top Recents … repeated opening never freezes | — | —/— | R6 | H | JVM+DEV |
 
 ## Swapping and moving tasks (SWP)
 

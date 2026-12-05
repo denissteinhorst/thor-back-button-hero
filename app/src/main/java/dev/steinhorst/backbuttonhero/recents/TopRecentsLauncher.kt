@@ -142,10 +142,12 @@ class TopRecentsLauncher(private val context: Context, private val handler: Hand
     }
 
     companion object {
+        /** Quickstep's launcher and fallback Recents (`pLauncher `, `sActivity `) with their headers, one line.
+         *  pservice returns only the first output line and mangles commands of 256 characters and more. */
         const val QUICKSTEP_STATE_COMMAND =
             "dumpsys activity com.android.launcher3 | " +
-                "awk '/ACTIVITY /{a=/QuickstepLauncher/} " +
-                "a&&(/mState:|mResumed=|mHasWindowFocus=/||(/TaskView\\{/&&(!t++||/ \\.F/))||" +
+                "awk '/ACTIVITY /{a=(t=0)||/pLauncher |sActivity /} " +
+                "a&&(/ACTIVITY |mState:|mResumed=|mHasWindowFocus=/||(/TaskView\\{/&&(!t++||/ \\.F/))||" +
                 "(/ \\.F/&&/app:id\\/(action_screenshot|clear_all_button)/)){printf \"%s|\",\$0}'"
         const val READY_ATTEMPTS = 25
         const val EVENT_SETTLE_MS = 140L

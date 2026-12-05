@@ -6,7 +6,8 @@ package dev.steinhorst.backbuttonhero
 import android.view.Display
 import dev.steinhorst.backbuttonhero.recents.TopRecentsState
 
-/** Finish AYN's unfocused Overview handoff without issuing a Home intent that closes Recents. */
+/** Finish AYN's unfocused Overview handoff without issuing a Home intent that closes Recents. With another
+ *  home app, Overview is Quickstep's fallback `RecentsActivity`, which needs the same handoff. */
 object TopRecentsFocus {
     @JvmStatic
     fun main(args: Array<String>) {
@@ -22,8 +23,11 @@ object TopRecentsFocus {
             require(before.overview) { "Overview is no longer active" }
             val display = Display.DEFAULT_DISPLAY.toString()
             if (!before.windowFocused) {
+                // Starting the activity that shows Overview ends the open animation into it, so it takes
+                // input focus: Quickstep's launcher, or its separate Recents when another app is home.
+                val activity = if (before.fallback) TopRecentsState.FALLBACK_ACTIVITY else TopRecentsState.LAUNCHER_ACTIVITY
                 run("am", "start", "--display", display, "-a", "dev.steinhorst.backbuttonhero.FOCUS_RECENTS",
-                    "-n", "com.android.launcher3/.uioverrides.QuickstepLauncher", "-f", "0x10000000")
+                    "-n", "com.android.launcher3/$activity", "-f", "0x10000000")
             }
             if (args.isNotEmpty()) {
                 // Tab exits native touch mode. The service restores the same visible card's

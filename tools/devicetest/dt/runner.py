@@ -81,8 +81,9 @@ EVERYTHING = {"SwitcherService.kt", "Prefs.kt", "PService.kt", "AndroidManifest.
 
 
 WINDOW_PREFIXES = ("Recents", "TopRecents", "Switcher", "Panel", "BottomPanels", "TaskMove", "Frontend", "Parking", "TaskParker")
-# Third-party bottom panels and parked frontend activities, exercised with real frontends.
-FRONTEND_PREFIXES = ("Panel", "BottomPanels", "Frontend", "Parking", "TaskParker")
+# Third-party bottom panels and parked frontend activities, exercised with real frontends, and top Recents with a
+# frontend as the home app (Quickstep's fallback Recents).
+FRONTEND_PREFIXES = ("Panel", "BottomPanels", "Frontend", "Parking", "TaskParker", "TopRecents")
 
 
 def unmapped(files):

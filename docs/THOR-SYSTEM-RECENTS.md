@@ -180,3 +180,30 @@ case that blocked Close all when metadata could not be read.
 Device verification found Chrome locked before the operation (task 139). Triggering our controller
 Close all removed its task and stopped its process; the launcher's lock-store SHA-256 was identical
 before and after. This changes only our close-all policy, not native Overview's lock handling.
+
+## Another home app: Quickstep's fallback Recents
+
+Inspected on the USB Thor on 2026-12-03 with IISU set as the default home app
+(`cmd package set-home-activity`). `GLOBAL_ACTION_RECENTS` and `KEYCODE_APP_SWITCH` then start
+`com.android.launcher3/com.android.quickstep.RecentsActivity` (activity type `recents`) with a
+`FallbackRecentsView` (`app:id/overview_panel`, the same task cards and action buttons) instead of
+switching `QuickstepLauncher` to `mState:Overview`; the launcher stays `mStopped=true` with its pooled
+cards. The fallback activity has no launcher state: it is `mStopped=false` while Overview is shown
+and `mStopped=true` once closed. During the open animation it is started but not resumed and the
+app below keeps window and input focus, so keys reach that app. A root
+`am start -n com.android.launcher3/com.android.quickstep.RecentsActivity` (the same non-Home handoff
+as for the launcher) resumes it with focus; Tab then focuses a card and the D-pad moves between
+cards. Back there always starts Home, even when Overview was opened over an app, and closes it
+reliably. `moveTaskToFront` of an app task does not close it: the Recents task stays the top resumed
+activity in front of the app. After Back, `moveTaskToFront` brings the app back over Home (checked four
+times in a row with an app and with IISU's own task). The pad's A does not activate a focused card there;
+a keyboard Enter or a tap does.
+
+After the root handoff, launching the card of the app Overview was opened over (a tap on the centred
+card, an Enter on it, or an accessibility click) works once; from the second open on it leaves the top
+display with no focused window and the Recents drawn, so neither touch nor buttons respond until Home
+is pressed. Without the handoff the same tap works every time. An accessibility click on another card
+launched the task but could leave the Recents task drawn as well. A card of a bottom-screen task launches
+it on the bottom screen and brings `QuickstepLauncher` to the top screen. After a launch the translucent
+Recents task can stay listed `visible=true` behind the app; whether it is drawn is `isOnScreen` of its
+window in `dumpsys window windows`.

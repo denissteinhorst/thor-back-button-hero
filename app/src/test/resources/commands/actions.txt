@@ -71,13 +71,13 @@ code=0 args=[0] cmd sensor_privacy enable $(am get-current-user) microphone && e
 code=0 args=[0] sh '<cache>/pservice_<n>.sh'
   script: CLASSPATH='<apk>' app_process /system/bin dev.steinhorst.backbuttonhero.RecentsStateReader  2>&1 | grep -m1 -E '^(OK|ERR)'
 code=0 args=[0] setprop persist.sys.input.dispaly 1 && settings put system screen_focus_lock 1 && input keyevent 60 && echo OK
-code=0 args=[0] dumpsys activity com.android.launcher3 | awk '/ACTIVITY /{a=/QuickstepLauncher/} a&&(/mState:|mResumed=|mHasWindowFocus=/||(/TaskView\{/&&(!t++||/ \.F/))||(/ \.F/&&/app:id\/(action_screenshot|clear_all_button)/)){printf "%s|",$0}'
+code=0 args=[0] dumpsys activity com.android.launcher3 | awk '/ACTIVITY /{a=(t=0)||/pLauncher |sActivity /} a&&(/ACTIVITY |mState:|mResumed=|mHasWindowFocus=/||(/TaskView\{/&&(!t++||/ \.F/))||(/ \.F/&&/app:id\/(action_screenshot|clear_all_button)/)){printf "%s|",$0}'
 code=0 args=[0] setprop persist.sys.input.dispaly 0 && settings put system screen_focus_lock 0 && input keyevent 60 && echo OK
 ## @recents_focused
 code=0 args=[0] sh '<cache>/pservice_<n>.sh'
   script: CLASSPATH='<apk>' app_process /system/bin dev.steinhorst.backbuttonhero.RecentsStateReader  2>&1 | grep -m1 -E '^(OK|ERR)'
 code=0 args=[0] setprop persist.sys.input.dispaly 1 && settings put system screen_focus_lock 1 && input keyevent 60 && echo OK
-code=0 args=[0] dumpsys activity com.android.launcher3 | awk '/ACTIVITY /{a=/QuickstepLauncher/} a&&(/mState:|mResumed=|mHasWindowFocus=/||(/TaskView\{/&&(!t++||/ \.F/))||(/ \.F/&&/app:id\/(action_screenshot|clear_all_button)/)){printf "%s|",$0}'
+code=0 args=[0] dumpsys activity com.android.launcher3 | awk '/ACTIVITY /{a=(t=0)||/pLauncher |sActivity /} a&&(/ACTIVITY |mState:|mResumed=|mHasWindowFocus=/||(/TaskView\{/&&(!t++||/ \.F/))||(/ \.F/&&/app:id\/(action_screenshot|clear_all_button)/)){printf "%s|",$0}'
 code=0 args=[0] setprop persist.sys.input.dispaly 0 && settings put system screen_focus_lock 0 && input keyevent 60 && echo OK
 ## @record_video
 ## @refresh_rate

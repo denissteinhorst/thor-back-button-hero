@@ -41,7 +41,7 @@ class ChangedTest(unittest.TestCase):
         self.assertIn("confirm", runner.registered_areas())
 
     def test_window_prefixes_select_windows(self):
-        self.assertEqual(runner.areas_for(["app/src/main/java/x/TopRecentsFocus.kt"]), {"windows"})
+        self.assertEqual(runner.areas_for(["app/src/main/java/x/TopRecentsFocus.kt"]), {"windows", "frontends"})
 
     def test_shared_files_select_everything(self):
         self.assertIsNone(runner.areas_for(["app/src/main/java/x/Gyro.kt", "app/src/main/java/x/Prefs.kt"]))

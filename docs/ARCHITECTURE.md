@@ -895,6 +895,26 @@ mode and restores input focus to that exact node afterward. Initialization never
 directional key. Focus transactions invalidate older state queries before queued directions
 are released. A queued focus worker checks that Overview is still active and the screen awake.
 
+With another app set as home (a frontend such as IISU), Quickstep does not show Overview in
+`QuickstepLauncher` but in its separate fallback `com.android.quickstep.RecentsActivity`, which has no
+launcher state: it is live while started, and until the handoff the app below keeps the input focus.
+`TopRecentsState` therefore reads the dump per activity and takes the live one; `fallback` marks
+the fallback activity, and `TopRecentsFocus` hands off to it instead of the launcher. Nothing is ever
+launched from the fallback activity: after the handoff, launching the card of the app Overview was
+opened over leaves no window focused from the second time on (Quickstep; reproduced without this app),
+a task moved over it stays behind it, and a bottom card starts on its old screen. Closing it (B, Back)
+and confirming an app card therefore inject Back, which closes it to Home, and then move the task in
+front with `RecentsTaskLauncher`: the app Overview was opened over (the first movable top-screen task
+of the launch baseline; over Home, Back alone), or the confirmed card's task, from either screen. The
+pad's confirm does nothing there, so on an action (Screenshot, Close all) it injects a keyboard Enter.
+Accessibility's `findFocus` keeps reporting the card focused before a D-pad move there; the confirmed
+card is read from the refreshed cards instead. A user's own tap on that card can still hang the fallback
+activity (drawn and resumed, no window focused, so touch and buttons do nothing until Home). After
+every fallback session the service therefore checks twice, 800 ms apart, and only Recents still resumed
+without window focus both times count as hung: it presses Home and moves the app Overview was opened
+over back in front. A normal close or launch is over well before the first check; a new session cancels
+the watch.
+
 The bottom overlay still lists accessibility-observed packages. `RecentsStateReader` supplements
 those entries with authoritative display IDs and the original launcher lock status through a
 read-only root entry point. `RecentsTaskState` parses the snapshot for status indicators.

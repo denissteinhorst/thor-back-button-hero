@@ -12,7 +12,7 @@ import time
 from dt import pad
 from dt.device import Fail
 from dt.pad import Seq
-from dt.runner import test
+from dt.runner import Skip, test
 from .common import end_frontend_panel, expect_closed, only_frontend
 
 SETTINGS = "com.android.settings/.Settings"
@@ -428,10 +428,71 @@ def _quickstep_state(d):
     return m.group(1) if m else ""
 
 
+FALLBACK_RECENTS = "com.android.quickstep.RecentsActivity"
+
+
+def _recents_block(d):
+    """The dump of the activity showing top Recents: Quickstep's launcher, or its fallback Recents while another
+    app is home. The stopped one keeps pooled cards, focused ones included, that must not count."""
+    blocks = re.split(r"\n(?=\s*ACTIVITY )", d.sh("dumpsys activity com.android.launcher3"))
+    launcher = next((b for b in blocks if b.lstrip().startswith("ACTIVITY") and ".uioverrides.QuickstepLauncher" in b.split("\n", 1)[0]), "")
+    fallback = next((b for b in blocks if b.lstrip().startswith("ACTIVITY") and FALLBACK_RECENTS in b.split("\n", 1)[0]), "")
+    return fallback if "mResumed=true" in fallback else launcher
+
+
 def _focused_card(d):
     """Index of the task card with input focus in top Recents, 0 for the newest (rightmost), or None."""
-    cards = [line for line in d.sh("dumpsys activity com.android.launcher3").splitlines() if "TaskView{" in line]
+    cards = [line for line in _recents_block(d).splitlines() if "TaskView{" in line]
     return next((i for i, line in enumerate(cards) if " .F" in line), None)
+
+
+def _focused_window(d, display):
+    """The window holding input focus on [display], as package/class, or ""."""
+    current = None
+    for line in d.sh("dumpsys window displays").splitlines():
+        m = re.search(r"Display: mDisplayId=(\d+)", line)
+        if m:
+            current = int(m.group(1))
+            continue
+        m = re.search(r"mCurrentFocus=Window\{\S+ \S+ (\S+)\}", line)
+        if m and current == display:
+            return m.group(1)
+    return ""
+
+
+def _fallback_closed(d, pkg):
+    """Quickstep's fallback Recents gave the top screen's input focus to [pkg]. The translucent Recents task can
+    still be listed as visible behind it; the focus is what a user feels."""
+    window = _focused_window(d, d.top)
+    return window.startswith(pkg) and FALLBACK_RECENTS not in window
+
+
+def _recents_drawn(d):
+    """Quickstep's fallback Recents window is on screen."""
+    windows = d.sh("dumpsys window windows")
+    marker = FALLBACK_RECENTS + "}:"
+    return marker in windows and "isOnScreen=true" in windows.split(marker, 1)[1][:3000]
+
+
+def _fallback_left_to(d, pkg, what):
+    """The fallback Recents closed for [pkg]: it holds the top screen's input focus and the Recents are no longer
+    drawn. Hung Recents (drawn, nothing focused) are what a user reports as frozen touch and buttons."""
+    d.eventually(lambda: _fallback_closed(d, pkg) and not _recents_drawn(d), 6,
+                 f"{what} left the top screen to {_focused_window(d, d.top) or 'no window'}"
+                 f"{' with the Recents still drawn' if _recents_drawn(d) else ''}")
+
+
+def _home_tasks(d):
+    """Ids of the home and recents tasks in Recents."""
+    return set(re.findall(r"Recent #\d+: Task\{\S+ #(\d+) type=(?:home|recents) ", d.sh("dumpsys activity recents")))
+
+
+def _other_homes(d):
+    """Every installed home app other than Quickstep (and Android's own FallbackHome), IISU first."""
+    found = d.sh("cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME")
+    homes = [line.strip() for line in found.splitlines() if "/" in line and not line.strip().startswith("priority")]
+    others = [h for h in homes if not h.startswith(("com.android.launcher3/", "com.android.settings/"))]
+    return sorted(others, key=lambda h: not h.startswith("com.iisulauncher/"))
 
 
 def _select_card(d, index):

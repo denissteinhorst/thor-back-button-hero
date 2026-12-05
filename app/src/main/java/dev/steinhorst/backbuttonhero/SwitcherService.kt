@@ -282,11 +282,19 @@ class SwitcherService : AccessibilityService(), GestureActions {
         override fun injectBack() = ControllerFocus.commandSucceeded(PService.exec(
             "input keyboard -d ${Display.DEFAULT_DISPLAY} keyevent ${KeyEvent.KEYCODE_BACK} && echo OK",
         ))
+        override fun returnFromFallback(): Boolean {
+            val task = topRecentsReturn ?: return false
+            leaveFallbackRecentsTo(task)
+            return true
+        }
         override fun globalBack() { performGlobalAction(GLOBAL_ACTION_BACK) }
         override fun cancelLaunch() = cancelTopRecentsLaunch()
         override fun end() = restoreRecentsFocus()
     }) }
     private val topRecentsControllerActive get() = topSession.active
+    /** The app top Recents opened over, from the launch baseline; null over Home or without a baseline. Closing
+     *  Quickstep's fallback Recents (another app is home) brings it back in front. */
+    private var topRecentsReturn: RecentsTaskState? = null
     /** Marks this instance's registrations in the companion's bridges without the companion holding the service. */
     private val bridgeToken = Any()
     private val topLaunch: TopRecentsLauncher by lazy {
@@ -965,22 +973,35 @@ class SwitcherService : AccessibilityService(), GestureActions {
                 true
             }
             PromptKeys.CONFIRM -> {
-                val card = windowsOnAllDisplays.get(Display.DEFAULT_DISPLAY).orEmpty()
+                val root = windowsOnAllDisplays.get(Display.DEFAULT_DISPLAY).orEmpty()
                     .mapNotNull { it.root }.firstOrNull { it.packageName == "com.android.launcher3" }
-                    ?.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
+                // In the fallback Recents, findFocus keeps answering with the card focused before the D-pad moved.
+                val card = (if (topSession.fallback) root?.let(::focusedTopRecentsCard) else null)
+                    ?: root?.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
                 val description = card?.contentDescription?.toString()
                 val baseline = topLaunch.baseline
                 val task = if (baseline != null && description != null && card.collectionItemInfo != null &&
                     card.parent?.viewIdResourceName == "com.android.launcher3:id/overview_panel") {
                     RecentsSelection.fromCard(baseline, baseline, description)
                 } else null
+                if (topSession.fallback && task == null) {
+                    // Quickstep's fallback Recents (another app is home) ignore the pad's confirm; a keyboard Enter
+                    // activates the action (or unidentified card) that holds input focus.
+                    recentsConfirmKeys += event.deviceId to event.keyCode
+                    Thread {
+                        injectTopRecentsKey(KeyEvent.KEYCODE_ENTER)
+                        handler.post { topSession.scheduleStateCheck(TOP_RECENTS_EVENT_SETTLE_MS) }
+                    }.apply { isDaemon = true }.start()
+                    return true
+                }
                 if (task != null) {
                     // Native Quickstep explicitly starts on the task's old display. Consume both
                     // halves of confirm and move first, before that old-display start can happen.
                     recentsConfirmKeys += event.deviceId to event.keyCode
+                    val fallback = topSession.fallback
                     cancelTopRecentsLaunch()
                     restoreRecentsFocus()
-                    launchFromRecents(task.packageName, Display.DEFAULT_DISPLAY, task.taskId)
+                    if (fallback) leaveFallbackRecentsTo(task) else launchFromRecents(task.packageName, Display.DEFAULT_DISPLAY, task.taskId)
                     return true
                 }
                 // Action buttons and unidentified cards retain their native behavior.
@@ -1575,6 +1596,65 @@ class SwitcherService : AccessibilityService(), GestureActions {
 
     private fun selectTopRecentsCard(description: String) = topLaunch.selectCard(description)
 
+    /** The card holding input focus, read from the cards themselves after a refresh. */
+    private fun focusedTopRecentsCard(root: AccessibilityNodeInfo): AccessibilityNodeInfo? {
+        val panel = root.findAccessibilityNodeInfosByViewId("com.android.launcher3:id/overview_panel").firstOrNull() ?: return null
+        return (0 until panel.childCount).mapNotNull(panel::getChild)
+            .firstOrNull { it.collectionItemInfo != null && it.refresh() && it.isFocused }
+    }
+
+    /**
+     * Leaves Quickstep's fallback Recents (another app is home) for [task] without launching anything from them:
+     * after the focus handoff, a card launch of the app they were opened over can end with no window focused at all
+     * (from the second time on; Quickstep, reproduced without this app), a task moved over them stays behind them,
+     * and a bottom card starts on its old screen. Back closes them to Home, then the task moves to the top screen.
+     */
+    private fun leaveFallbackRecentsTo(task: RecentsTaskState) {
+        Thread {
+            injectTopRecentsKey(KeyEvent.KEYCODE_BACK)
+            handler.postDelayed({ if (isConnected) launchFromRecents(task.packageName, Display.DEFAULT_DISPLAY, task.taskId) },
+                FALLBACK_CLOSE_MS)
+        }.apply { isDaemon = true }.start()
+    }
+
+    /**
+     * After a session in Quickstep's fallback Recents: a card launch there (a tap on the app Overview was opened
+     * over, after the focus handoff) can leave the Recents drawn and resumed but without window focus, so neither
+     * touch nor buttons respond until Home (Quickstep; reproduced without this app). A normal close or launch
+     * stops them well within [FALLBACK_HANG_CHECK_MS]; only Recents still resumed without focus at every check
+     * count as hung, and Home with the app brought back in front ends that. A new session cancels the watch.
+     */
+    private fun watchFallbackHang(task: RecentsTaskState?, checksLeft: Int) {
+        val session = topSession.token
+        handler.postDelayed({
+            if (!isConnected || session != topSession.token) return@postDelayed
+            Thread {
+                val state = TopRecentsState.parse(PService.exec(QUICKSTEP_STATE_COMMAND))
+                val hung = state.fallback && state.overview && !state.windowFocused
+                handler.post {
+                    if (!hung || !isConnected || session != topSession.token) return@post
+                    if (checksLeft > 1) watchFallbackHang(task, checksLeft - 1) else rescueFallbackHang(task)
+                }
+            }.apply { isDaemon = true }.start()
+        }, FALLBACK_HANG_CHECK_MS)
+    }
+
+    private fun rescueFallbackHang(task: RecentsTaskState?) {
+        dlog("TOP_RECENTS fallback Recents hung without focus; Home, then ${task?.packageName}")
+        Thread {
+            injectTopRecentsKey(KeyEvent.KEYCODE_HOME)
+            if (task != null) {
+                handler.postDelayed({ if (isConnected) launchFromRecents(task.packageName, Display.DEFAULT_DISPLAY, task.taskId) },
+                    FALLBACK_CLOSE_MS)
+            }
+        }.apply { isDaemon = true }.start()
+    }
+
+    /** Runs on a worker: a keyboard key on the top screen, where the Recents card or action in focus takes it. */
+    private fun injectTopRecentsKey(keyCode: Int) {
+        PService.exec("input keyboard -d ${Display.DEFAULT_DISPLAY} keyevent $keyCode")
+    }
+
     private var lastCapture = 0L
 
     /** Take the displayed panel before hiding it; task snapshots belong to its owner's Activity. */
@@ -1790,6 +1870,7 @@ class SwitcherService : AccessibilityService(), GestureActions {
 
     private fun openNativeTopRecents() {
         if (prefs.switcherControllerEnabled && PService.cachedAvailable()) {
+            topRecentsReturn = topLaunch.baseline?.firstOrNull { it.displayId == Display.DEFAULT_DISPLAY }?.takeIf { it.movable }
             recentsFocusRestore = controllerFocus.currentTarget()
             showSwitcherFocusIndicator(top = true)
             topRecentsHint.show(controllerFlipped())
@@ -1884,7 +1965,9 @@ class SwitcherService : AccessibilityService(), GestureActions {
         val target = recentsFocusRestore ?: return
         dlog("TOP_RECENTS session ended; restoring $target")
         recentsFocusRestore = null
+        val fallback = topSession.fallback
         topSession.reset()
+        if (fallback) watchFallbackHang(topRecentsReturn, FALLBACK_HANG_CHECKS)
         focusIndicator.dismiss()
         topRecentsHint.dismiss()
         padHelper.setSwitcherNavigation(PadNavigationMode.OFF)
@@ -1993,6 +2076,11 @@ class SwitcherService : AccessibilityService(), GestureActions {
         const val TAP_HOLD_GRACE_MS = 600L
         const val NATIVE_BACK_SETTLE_MS = 1_000L
         const val NAV_FLICK_DURATION_MS = 120L
+        /** Quickstep's fallback Recents close to Home well within this; only then may a task move in front. */
+        const val FALLBACK_CLOSE_MS = 300L
+        /** Between the checks for fallback Recents left resumed without focus; a normal close takes far less. */
+        const val FALLBACK_HANG_CHECK_MS = 800L
+        const val FALLBACK_HANG_CHECKS = 2
         const val QUICKSTEP_STATE_COMMAND = TopRecentsLauncher.QUICKSTEP_STATE_COMMAND
         const val TOP_RECENTS_READY_RETRY_MS = TopRecentsSession.READY_RETRY_MS
         const val TOP_RECENTS_READY_ATTEMPTS = TopRecentsLauncher.READY_ATTEMPTS
