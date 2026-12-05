@@ -286,17 +286,22 @@
       <h2>Changelog</h2>
     </div>
     <div class="changelog">
-      <article class="release" id="release-2-1-1">
-        <h3>v2.1.1 <time datetime="2026-11-28">Nov 28, 2026</time></h3>
-        <p>2.1.1 makes hold-to-swap work with iiSU and Cocoon.</p>
+      <article class="release" id="release-2-1-2">
+        <h3>v2.1.2 <time datetime="2026-12-05">Dec 5, 2026</time></h3>
+        <p>2.1.2 fixes two problems in the top app switcher, including frontends like iiSU as home app.</p>
         <ul>
-          <li><strong>Hold-to-swap in iiSU and Cocoon.</strong> While iiSU or Cocoon fills both screens, holding Back now uses the frontend’s own screen swap, so the two screens trade places. In iiSU it follows the “Screen swap” button set in iiSU’s settings; with iiSU’s swap turned off, you get a short message instead.</li>
-          <li><strong>Apps that undo a swap are recognized.</strong> If an app moves itself straight back after a swap, you get a message that it can’t be swapped, and it isn’t moved again on every hold.</li>
-          <li><strong>A message when nothing can be swapped.</strong> Hold-to-swap and “Switch active app” now say so instead of doing nothing silently, for example when the second screen isn’t available.</li>
+          <li><strong>Fixed: top app switcher with iiSU &amp; co. as home app.</strong> With a frontend like iiSU, ES-DE, NeoStation, Cocoon or Odin as home app, the controller didn’t work in the top app switcher, and reopening it could freeze touch and buttons. Both work reliably now. Big thanks for the detailed report and videos!</li>
+          <li><strong>Fixed: top app switcher opened the wrong app.</strong> Moving to a card with the D-pad and confirming right away could open the app selected before. It now always opens the card you picked.</li>
+          <li><strong>Known issue: top switcher shortcut rarely does nothing.</strong> It only showed up after many hours of uptime or under heavy load, so there is no fix yet. A restart helps. Thanks for the report!</li>
+          <li><strong>Free and open for good.</strong> Back Button Hero is now licensed under GPL-3.0-or-later. Forks credit the original and use their own name. Details under “Update &amp; Help”.</li>
         </ul>
         <p><strong>Updating keeps your customized bindings.</strong></p>
       </article>
       <div id="releases">
+        <article class="release">
+          <h3>v2.1.1 <time datetime="2026-11-28">Nov 28, 2026</time></h3>
+          <p>Hold-to-swap uses iiSU’s and Cocoon’s own screen swap, apps that undo a swap are recognized, and a message appears when nothing can be swapped.</p>
+        </article>
         <article class="release">
           <h3>v2.1.0 <time datetime="2026-11-27">Nov 27, 2026</time></h3>
           <p>Shortcuts that follow the focused screen, controller focus Auto, A to confirm and B to cancel everywhere, pad-button presses from a shortcut, and Do Not Disturb that hides pop-ups too. Cancel now closes top Recents reliably.</p>
