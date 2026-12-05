@@ -4,7 +4,7 @@
 buildscript {
     dependencies {
         // AGP 9 bundles Kotlin support but defaults to an older KGP; pin the version we build with.
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
     }
 }
 
