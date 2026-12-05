@@ -61,6 +61,10 @@ knowledge lives in [`docs/`](docs/README.md); start at its index. Where prose di
 5. Hand over with a clearly separated section headed **Test task for the project owner**: one
    sentence on what is being tested, a focused checklist for the change, and targeted regression
    checks for what it could affect. Not the full manual suite.
+6. **Run that test task yourself on the device before handing it over**, every item, without asking
+   first: drive it over `adb` (pad injection through the device-test harness, `uiautomator dump`,
+   `dumpsys`, logs). When an item fails, fix it and run the task again before the owner sees it.
+   Report per item what you checked and how; name any item you could not check and why.
 
 ## Commits and releases
 
